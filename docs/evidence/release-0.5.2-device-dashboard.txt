@@ -1,0 +1,72 @@
+﻿On-device manual verification - SPECTRA 0.5.2 final APK (145EFC8152C1B3ED17348A44B08A395394D5E0B00CDBBFB031D164BACEA59495)
+Device: Xiaomi 24117RN76G, Android 16/API 36 (display 1080x2400 @450 dpi). Portrait rotation fixed for captures; restored afterwards.
+
+1) Fresh launch: pm clear com.spectra.app; grant RECORD_AUDIO via adb for the capture; launch MainActivity; no input or navigation taps.
+Visible text after ~12 seconds (final-APK capture 25-dashboard-live-all.png):
+RTA
+SPL
+SPECTRO
+PAUSE
+BANDS
+1/3 OCT
+AVG
+NONE
+WEIGHT
+A
+SPL
+OPEN
+57.1
+SPL A FAST
+MAX 68.1
+SPECTRO
+72 FRAMES · 20 Hz–20 kHz
+RTA
+Z · PEAK 79 Hz
+OPEN
+Home
+Measure
+Tools
+Sessions
+Settings
+
+Observed: the new third settings control appears next to BANDS and AVG: 'WEIGHT A' (equal columns: BANDS left, AVG centre, WEIGHT right; all three selected values/labels use neutral onSurfaceVariant grey). Fresh default SPL weighting is A, SPL time is Fast. No LIVE/ESTIMATE/header.
+
+2) SPL frequency weighting behavior (instrumentation on final APK): opened WEIGHT dropdown (39-dashboard-spl-weighting-menu.png) showing Z-WEIGHTED, A-WEIGHTED, C-WEIGHTED; selected C and waited for the live SPL descriptor 'SPL C ' (40-dashboard-spl-weighting-c.png), then restored A and waited for 'SPL A '. The setting persists through UserPreferencesRepository.updateSplSettings and drives DashboardSpl.from(...) weighted detector levels.
+
+3) Simulated tablet width (wm size 1600x2400, density 240, portrait rotation fixed; same physical phone) - capture 31-dashboard-tablet.png:
+SPECTRA
+ACOUSTIC MEASUREMENT
+WORKSPACE
+Home
+Measurements
+Tools
+Sessions
+Settings
+PHASE 4 · REALTIME ANALYSIS
+v0.5.2
+RTA
+SPL
+SPECTRO
+PAUSE
+BANDS
+1/3 OCT
+AVG
+NONE
+WEIGHT
+A
+SPL
+OPEN
+58.4
+SPL A FAST
+MAX 60.6
+RTA
+Z · PEAK 1.00 kHz
+OPEN
+SPECTRO
+72 FRAMES · 20 Hz–20 kHz
+
+4) Dashboard keeps the screen on: the live dashboard route sets WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON on the Activity window while composed and clears it on leaving (unless it was already present on entry). Instrumentation asserted the flag is set on the dashboard and cleared after navigating to Measure; final full run passed. Final-APK dumpsys window for the visible MainActivity window shows:
+  fl=KEEP_SCREEN_ON LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+The flag is present with no keep-screen-on setting of our legacy capture settings; wm screen timeout/rotation are restored after this verification. Other screens keep normal screen-timeout behavior.
+
+5) Regression coverage retained: primary navigation, RTA full workspace live/FFT/stop, SPL full calibration/save/clear flow, Generator live/stop flow. Final run: OK (5 tests), 113.833 s.

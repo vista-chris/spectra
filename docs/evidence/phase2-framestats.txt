@@ -1,0 +1,16 @@
+﻿Fresh 15-second live RTA frame statistics (final 0.2.0 APK):
+- Screen: Real-Time Analyzer, live 1/3-octave bands, default settings, phone 1080x2400 @ 450 dpi.
+- Command: adb shell dumpsys gfxinfo com.spectra.app reset; wait 15 s; dumpsys gfxinfo com.spectra.app.
+- gfxinfo includes all app frames rendered in that window; it is a smoke-level frame statistic, not a frame-time guarantee.
+- Janky frames (legacy) is an older MIUI metric and is not the modern gfxinfo janky count; the modern count and missed-vsync count were zero.
+
+Total frames rendered: 2880
+Janky frames: 0 (0.00%)
+50th percentile: 10ms
+90th percentile: 34ms
+95th percentile: 36ms
+99th percentile: 38ms
+Number Missed Vsync: 0
+Number Slow UI thread: 0
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 0

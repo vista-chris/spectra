@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- CamLink-like warm gold prism tile inside the adaptive-icon safe zone. -->
+    <path
+        android:fillColor="#E2A84A"
+        android:pathData="M40,22 H68 A18,18 0 0 1 86,40 V68 A18,18 0 0 1 68,86 H40 A18,18 0 0 1 22,68 V40 A18,18 0 0 1 40,22 Z" />
+    <!-- Five-bar SPECTRA mark. -->
+    <path
+        android:fillColor="#FF241A08"
+        android:fillAlpha="0.72"
+        android:pathData="M33,50.42 A2.8,2.8 0 0 1 35.8,47.62 H35.8 A2.8,2.8 0 0 1 38.6,50.42 V57.58 A2.8,2.8 0 0 1 35.8,60.38 H35.8 A2.8,2.8 0 0 1 33,57.58 Z" />
+    <path
+        android:fillColor="#FF241A08"
+        android:fillAlpha="0.88"
+        android:pathData="M42.1,47.2 A2.8,2.8 0 0 1 44.9,44.4 H44.9 A2.8,2.8 0 0 1 47.7,47.2 V60.8 A2.8,2.8 0 0 1 44.9,63.6 H44.9 A2.8,2.8 0 0 1 42.1,60.8 Z" />
+    <path
+        android:fillColor="#FF241A08"
+        android:pathData="M51.2,42.21 A2.8,2.8 0 0 1 54,39.41 H54 A2.8,2.8 0 0 1 56.8,42.21 V65.79 A2.8,2.8 0 0 1 54,68.59 H54 A2.8,2.8 0 0 1 51.2,65.79 Z" />
+    <path
+        android:fillColor="#FF241A08"
+        android:fillAlpha="0.88"
+        android:pathData="M60.3,46.05 A2.8,2.8 0 0 1 63.1,43.25 H63.1 A2.8,2.8 0 0 1 65.9,46.05 V62.15 A2.8,2.8 0 0 1 63.1,64.95 H63.1 A2.8,2.8 0 0 1 60.3,62.15 Z" />
+    <path
+        android:fillColor="#FF241A08"
+        android:fillAlpha="0.72"
+        android:pathData="M69.4,49.89 A2.8,2.8 0 0 1 72.2,47.09 H72.2 A2.8,2.8 0 0 1 75,49.89 V58.51 A2.8,2.8 0 0 1 72.2,61.31 H72.2 A2.8,2.8 0 0 1 69.4,58.51 Z" />
+</vector>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="device_name_builtin_mic">Built-in microphone</string>
+    <string name="device_name_mic_top">Top microphone</string>
+    <string name="device_name_mic_back">Back microphone</string>
+    <string name="device_name_mic_bottom">Bottom microphone</string>
+    <string name="device_name_builtin_speaker">Built-in speaker</string>
+    <string name="device_name_builtin_earpiece">Earpiece</string>
+    <string name="device_name_usb">USB audio device</string>
+    <string name="device_name_bluetooth">Bluetooth audio device</string>
+    <string name="device_name_wired">Wired audio device</string>
+    <string name="device_name_hdmi">HDMI audio device</string>
+    <string name="device_name_telephony">Telephony audio</string>
+    <string name="device_name_line">Line audio</string>
+    <string name="device_name_other">Audio device</string>
+</resources>

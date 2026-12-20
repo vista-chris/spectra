@@ -1,0 +1,7 @@
+﻿SPECTRA 0.7.0 - Phase 5 targeted verification summary
+- Final APK: SPECTRA-0.7.0-debug.apk (33601713 bytes), SHA-256 C4031942E4BF532F62967BB81B4736C204B43C1BDE818F13BE52B30A0281641B
+- Native spectra_transfer_tests (7 cases): PASS (delay/gain magnitude+phase+coherence+delay, frequency-dependent 2-tap filter, incoherent noise, alignment, reset, mono unavailable, config packing).
+- JVM TransferModelTest (3 tests): PASS.
+- Focused on-device transferFunctionCapturesDualChannelH1AndTrace: OK (1 test), 21.490 s.
+- Focused primaryNavigationRevealsEverySection: OK (1 test), 27.464 s.
+- Per instruction no full suite was run; only new/touched paths were targeted.

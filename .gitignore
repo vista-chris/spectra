@@ -1,0 +1,30 @@
+# Gradle / Android Studio
+.gradle/
+**/build/
+local.properties
+keystore.properties
+*.jks
+*.keystore
+*.iml
+.idea/
+.kotlin/
+captures/
+
+# Native build output
+engine/dsp/build/
+**/.cxx/
+**/.externalNativeBuild/
+
+# Local tooling and validation artefacts
+.tooling/
+.validation/
+*.apk
+*.aab
+*.hprof
+# Signed release artifacts published alongside the source (local debug APKs remain ignored).
+!releases/
+!releases/*.apk
+
+# OS
+.DS_Store
+Thumbs.db

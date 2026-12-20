@@ -1,0 +1,671 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name">SPECTRA</string>
+    <string name="brand_descriptor">ACOUSTIC MEASUREMENT</string>
+
+    <!-- Primary navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_measurements">Measure</string>
+    <string name="nav_analyze">Analyze</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_sessions">Sessions</string>
+    <string name="nav_settings">Settings</string>
+    <string name="top_measurements">Measurements</string>
+    <string name="back">Back</string>
+    <string name="rail_workspace">WORKSPACE</string>
+    <string name="rail_foundation">PHASE 7 · SESSIONS &amp; REPORTS</string>
+
+    <!-- Shared actions and status labels -->
+    <string name="action_audio_io">Audio I/O</string>
+    <string name="action_view_all">View all</string>
+    <string name="action_enable_mic">Enable microphone</string>
+    <string name="action_open_settings">Open settings</string>
+    <string name="action_start_input">Start input</string>
+    <string name="action_stop_input">Stop input</string>
+    <string name="action_try_again">Try again</string>
+    <string name="action_engine_unavailable">Engine unavailable</string>
+    <string name="action_refresh">Refresh</string>
+    <string name="status_live">LIVE</string>
+    <string name="status_connecting">CONNECTING</string>
+    <string name="status_idle">IDLE</string>
+    <string name="status_check_input">CHECK INPUT</string>
+    <string name="status_unavailable">UNAVAILABLE</string>
+    <string name="phase_badge">Phase %1$d</string>
+    <string name="phase_up_next">Up next</string>
+    <string name="phase_planned">Planned</string>
+    <string name="phase_available">Available</string>
+    <string name="phase_progress_content_description" tools:ignore="PluralsCandidate">Phase %1$d of %2$d complete</string>
+    <string name="relative_dbfs_note">Input levels are relative dBFS, not calibrated SPL.</string>
+    <string name="value_unavailable">—</string>
+
+    <!-- Home -->
+    <string name="home_overline">ACOUSTIC WORKSPACE</string>
+    <string name="home_title">Ready when you are.</string>
+    <string name="home_subtitle">A precise workspace for measuring, comparing and understanding sound.</string>
+    <string name="home_instruments_section">INSTRUMENTS</string>
+    <string name="home_recent_section">RECENT SESSIONS</string>
+    <string name="home_recent_title">No sessions yet</string>
+    <string name="home_recent_body">Session capture and trace libraries arrive in Phase 7. Your latest work will live here.</string>
+    <string name="quick_rta">Real-time spectrum analysis</string>
+    <string name="quick_spl">Sound pressure level</string>
+    <string name="quick_transfer">Magnitude, phase and coherence</string>
+    <string name="quick_impulse">Impulse response and decay</string>
+    <string name="quick_generator">Test signals and sweeps</string>
+
+    <!-- Instruments -->
+    <string name="module_rta_title">Real-Time Analyzer</string>
+    <string name="module_spl_title">SPL Meter</string>
+    <string name="module_transfer_title">Transfer Function</string>
+    <string name="module_impulse_title">Impulse Response</string>
+    <string name="module_generator_title">Signal Generator</string>
+    <string name="module_rta_short">RTA</string>
+    <string name="module_spl_short">SPL</string>
+    <string name="module_transfer_short">Transfer</string>
+    <string name="module_impulse_short">Impulse</string>
+    <string name="module_generator_short">Generator</string>
+    <string name="module_rta_description">See the shape of a room in real time. FFT analysis, fractional-octave bands, peak hold and markers share one focused graph.</string>
+    <string name="module_spl_description">Read sound pressure with explicit context. Z/A/C weighting, Fast/Slow/Peak, Leq and saved runs sit beside a clear calibration record.</string>
+    <string name="module_transfer_description">Compare what goes in with what comes back. Magnitude, phase, coherence and delay reveal how a system behaves across frequency.</string>
+    <string name="module_impulse_description">Understand arrival and decay. Inspect the impulse response, energy-time curve, reflections and RT60 from a captured measurement.</string>
+    <string name="module_generator_description">Produce clean digital test stimuli for system checks and acoustic measurement. Sine, pink/white noise and phase-continuous sweeps with output routing, level safeguards and soft fades.</string>
+    <string name="module_rta_foundation">Phase 1 delivered the native engine and lock-free telemetry hand-off. Phase 2 adds the Hann FFT, fractional-octave bands, weighting, averaging, peak hold and a live instrument built on that foundation.</string>
+    <string name="module_spl_foundation">Phase 3 adds true time-domain Z/A/C weighting, Fast and Slow detectors, peak and Leq, explicit calibration and bounded run history.</string>
+    <string name="module_transfer_foundation">Phase 5 delivers a real dual-channel H1 analyzer: magnitude, wrapped phase, ordinary coherence, cross-correlation delay estimation and optional reference alignment, plus explicit trace capture.</string>
+    <string name="module_impulse_foundation">Phase 6 delivers impulse-response reconstruction from coherence-gated H1: the bipolar IR waveform, smoothed energy-time curve, direct arrival, relative reflection peaks, and EDT/T20/T30 decay estimates bounded by the captured window.</string>
+    <string name="module_generator_foundation">Phase 4 delivers real sine, white/pink noise and phase-continuous sweeps with explicit output routing, level safeguards and soft start/stop.</string>
+
+    <string-array name="rta_capabilities" tools:ignore="TypographyFractions">
+        <item>1/1, 1/3 and 1/6 octave analysis</item>
+        <item>Adjustable FFT size, smoothing and averaging</item>
+        <item>A, C and Z weighting where applicable</item>
+        <item>Peak hold, frequency markers and amplitude markers</item>
+        <item>Logarithmic frequency and adjustable amplitude scales</item>
+        <item>Freeze, cursor readout and trace capture</item>
+    </string-array>
+    <string-array name="spl_capabilities" tools:ignore="TypographyOther">
+        <item>Live dB(A), dB(C) and dB(Z) levels</item>
+        <item>Fast, slow and peak response</item>
+        <item>Leq, measurement duration and history</item>
+        <item>Calibration workflow with explicit uncalibrated state</item>
+        <item>Saved SPL measurements with session context</item>
+    </string-array>
+    <string-array name="transfer_capabilities">
+        <item>Dual-channel magnitude and phase response</item>
+        <item>Coherence and frequency-dependent analysis</item>
+        <item>Delay estimation and measurement alignment</item>
+        <item>Averaging, trace capture and trace comparison</item>
+        <item>USB interfaces with independent input channels</item>
+    </string-array>
+    <string-array name="impulse_capabilities">
+        <item>Impulse response capture and visualization</item>
+        <item>Energy-time curve and arrival-time readout</item>
+        <item>Reflection analysis</item>
+        <item>Decay analysis and RT60 estimation</item>
+        <item>Measurement capture and comparison</item>
+    </string-array>
+    <string-array name="generator_capabilities">
+        <item>Sine, pink noise and white noise</item>
+        <item>Logarithmic and linear frequency sweeps</item>
+        <item>Adjustable frequency and output level</item>
+        <item>Output device selection</item>
+        <item>Fade-in/out and output ceiling safeguards</item>
+        <item>Start and stop controls</item>
+    </string-array>
+
+    <!-- Instrument overview -->
+    <string name="overview_art_caption">Illustration · not measured data</string>
+    <string name="overview_not_available_title">Not available in this build</string>
+    <string name="overview_not_available_body">SPECTRA is being delivered in validated phases. This page describes the intended instrument; it does not produce measurements or test signals yet.</string>
+    <string name="overview_planned_heading">PLANNED CAPABILITIES</string>
+    <string name="overview_foundation_heading">WHAT IS ALREADY IN PLACE</string>
+    <string name="overview_scope_caption">PLANNED FOR PHASE %1$d</string>
+
+    <!-- Measurements -->
+    <string name="measurements_overline">INSTRUMENTS</string>
+    <string name="measurements_title">Measurements</string>
+    <string name="measurements_subtitle">A focused instrument for every question you ask a sound system.</string>
+    <string name="measurements_phase_title">Keep the evidence.</string>
+    <string name="measurements_phase_badge">Phase 7 of 8</string>
+    <string name="measurements_phase_body">Sessions persist measured Transfer and Impulse traces in a Room library: name and annotate sessions, overlay saved traces, and export CSV data plus a self-contained SVG report.</string>
+    <string name="measurements_lineup">INSTRUMENT LINEUP</string>
+
+    <!-- Tools -->
+    <string name="tools_overline">WORKSPACE</string>
+    <string name="tools_title">Tools</string>
+    <string name="tools_subtitle">Signal generator and measurement utilities.</string>
+    <string name="tools_audio_io_title">Audio I/O</string>
+    <string name="tools_audio_io_body">Inspect the endpoints Android reports and monitor the active input.</string>
+    <string name="tools_input_live">%1$s</string>
+    <string name="tools_input_idle">Input is off</string>
+    <string name="tools_input_starting">Opening input</string>
+    <string name="tools_input_error">Needs attention</string>
+    <string name="tools_endpoints">ENDPOINTS</string>
+    <string name="tools_endpoints_value" tools:ignore="PluralsCandidate">%1$d in · %2$d out</string>
+    <string name="tools_generator_heading">GENERATOR</string>
+    <string name="tools_routing_title">Routing stays with Android</string>
+    <string name="tools_routing_body">Input capture uses the microphone chosen in Settings. The Signal Generator uses Settings → Signal Generator output. Audio I/O is available from Settings → Audio.</string>
+
+    <!-- Sessions -->
+    <string name="sessions_overline">LIBRARY</string>
+    <string name="sessions_title">Sessions</string>
+    <string name="sessions_subtitle">Capture, organise and revisit the measurements that matter.</string>
+    <string name="sessions_empty_title">No saved sessions yet</string>
+    <string name="sessions_empty_body">Create a session, capture a real Transfer or Impulse trace, and save it here. Sessions live in Room on this device; nothing is simulated.</string>
+    <string name="sessions_phase_badge">Phase 7 · Sessions &amp; reports</string>
+    <string name="sessions_step_capture_title">Capture</string>
+    <string name="sessions_step_capture_body">Traces from the RTA, SPL, Transfer Function and Impulse Response land in the active session.</string>
+    <string name="sessions_step_organize_title">Organise</string>
+    <string name="sessions_step_organize_body">Name sessions, group traces and attach notes that preserve the measurement context.</string>
+    <string name="sessions_step_compare_title">Compare and export</string>
+    <string name="sessions_step_compare_body">Overlay traces, reopen earlier sessions, and export CSV data or a visual report.</string>
+    <string name="sessions_no_action">Session controls will appear as capture instruments come online.</string>
+    <string name="sessions_how_heading">HOW SESSIONS WILL WORK</string>
+    <string name="sessions_explore_action">Explore the instruments</string>
+
+    <!-- Settings -->
+    <string name="settings_overline">PREFERENCES</string>
+    <string name="settings_title">Settings</string>
+    <string name="settings_subtitle">Appearance, interaction and audio diagnostics.</string>
+    <string name="settings_appearance_heading">APPEARANCE</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_hint">Dark is the default workspace. Light carries the same tokens onto a brighter canvas.</string>
+    <string name="settings_interaction_heading">INTERACTION</string>
+    <string name="settings_haptics_title">Haptic feedback</string>
+    <string name="settings_haptics_body">Subtle confirmation on navigation, toggles and input controls.</string>
+    <string name="settings_motion_title">Reduced motion</string>
+    <string name="settings_motion_on_body">Following your device’s Remove animations setting. Movement is removed; short fades remain.</string>
+    <string name="settings_motion_off_body">Follows your device’s Remove animations setting. Full motion is currently active.</string>
+    <string name="settings_motion_on">On</string>
+    <string name="settings_motion_off">Off</string>
+    <string name="settings_audio_heading">AUDIO</string>
+    <string name="settings_monitor_title">Input monitor</string>
+    <string name="settings_monitor_live">%1$s · %2$s</string>
+    <string name="settings_monitor_idle">Input is off — start it from Home or Audio I/O.</string>
+    <string name="settings_calibration_title">Calibration</string>
+    <string name="settings_calibration_body">SPL calibration lives in the SPL meter: a live Z-weighted reference sets one explicit dB SPL offset. Relative dBFS elsewhere is not calibrated SPL.</string>
+    <string name="settings_calibration_badge">Not calibrated</string>
+    <string name="settings_microphone_heading">Microphone</string>
+    <string name="settings_microphone_title">Microphone source</string>
+    <string name="settings_microphone_body">Used for the live dashboard, RTA, SPL and all input measurements.</string>
+    <string name="settings_microphone_selector_label">INPUT MICROPHONE</string>
+    <string name="settings_microphone_auto">Automatic — %1$s</string>
+    <string name="settings_microphone_auto_default">Automatic — Android default</string>
+    <string name="settings_microphone_helper">When a phone exposes several built-in mics, Automatic prefers the top microphone, then the back/top-edge built-in mic. A single built-in mic leaves Android\'s default choice.</string>
+    <string name="settings_microphone_missing">Saved microphone is not connected; Automatic is being used.</string>
+    <string name="settings_microphone_reconnect">Changing the microphone restarts the live input immediately.</string>
+    <string name="settings_generator_output_heading">Signal Generator output</string>
+    <string name="settings_generator_output_title">Signal Generator output</string>
+    <string name="settings_generator_output_label">OUTPUT ROUTE</string>
+    <string name="settings_generator_output_helper">Used the next time the Signal Generator starts.</string>
+    <string name="settings_generator_output_locked">Output is running. Stop the Signal Generator before changing its route.</string>
+    <string name="settings_generator_output_system_default">System default</string>
+    <string name="settings_generator_output_system_default_detail">Android chooses the active output route.</string>
+    <string name="settings_generator_output_none">No explicit outputs reported. System default is still available.</string>
+    <string name="settings_generator_output_missing">Saved output is not connected. Choose another route.</string>
+    <string name="settings_about_heading">ABOUT &amp; DIAGNOSTICS</string>
+    <string name="settings_version">Version</string>
+    <string name="settings_engine_core">Engine core</string>
+    <string name="settings_oboe">Audio I/O</string>
+    <string name="settings_session_state">Session state</string>
+    <string name="settings_frames">Frames captured</string>
+    <string name="settings_xruns">Overruns</string>
+    <string name="settings_restarts">Reconnects</string>
+    <string name="settings_footer">SPECTRA · 0.12.0 · Cardless Studio</string>
+
+    <!-- Audio I/O -->
+    <string name="devices_title">Audio I/O</string>
+    <string name="devices_subtitle">Endpoints reported by Android</string>
+    <string name="devices_active_heading">ACTIVE INPUT STREAM</string>
+    <string name="devices_active_idle_title">Input monitor is off</string>
+    <string name="devices_active_idle_body">Start monitoring to see the actual sample rate, buffer size and route granted by the device.</string>
+    <string name="devices_active_starting_title">Opening audio input…</string>
+    <string name="devices_active_starting_body">Negotiating a compatible sample rate, channel layout and buffer with Android and Oboe.</string>
+    <string name="devices_active_error_title">Input could not be opened</string>
+    <string name="devices_active_unavailable_body">The native audio engine could not be loaded on this device.</string>
+    <string name="devices_routed_label">ROUTED INPUT</string>
+    <string name="devices_routed_unknown">Active input</string>
+    <string name="devices_metric_rate">SAMPLE RATE</string>
+    <string name="devices_metric_callback">CALLBACK</string>
+    <string name="devices_metric_burst">BURST</string>
+    <string name="devices_metric_mode">SHARING</string>
+    <string name="devices_metric_xruns">XRUNS</string>
+    <string name="devices_metric_restarts">RECONNECTS</string>
+    <string name="devices_mode_exclusive">Exclusive</string>
+    <string name="devices_mode_shared">Shared</string>
+    <string name="devices_frames_value">%1$d fr</string>
+    <string name="devices_inputs_heading">INPUTS</string>
+    <string name="devices_outputs_heading">OUTPUTS</string>
+    <plurals name="devices_connected_count">
+        <item quantity="one">%1$d connected</item>
+        <item quantity="other">%1$d connected</item>
+    </plurals>
+    <string name="devices_status_connected">Connected</string>
+    <string name="devices_in_use">IN USE</string>
+    <string name="devices_channels">CHANNELS</string>
+    <string name="devices_sample_rates">SAMPLE RATES</string>
+    <string name="devices_not_reported">Not reported</string>
+    <string name="devices_no_inputs">Android did not report any input endpoints right now.</string>
+    <string name="devices_no_outputs">Android did not report any output endpoints right now.</string>
+    <string name="devices_note_heading">MEASURED, NOT ASSUMED</string>
+    <string name="devices_note_body">Channel counts and sample rates come directly from Android’s AudioDeviceInfo. Active stream facts are read from Oboe after the stream opens; fallback configurations can differ from the initial request.</string>
+    <string name="devices_route_note">Phase 1 follows Android’s active input route. Per-endpoint selection arrives with later audio-routing work.</string>
+    <string name="kind_builtin">Built-in</string>
+    <string name="kind_usb">USB</string>
+    <string name="kind_bluetooth">Bluetooth</string>
+    <string name="kind_wired">Wired</string>
+    <string name="kind_hdmi">HDMI</string>
+    <string name="kind_telephony">Telephony</string>
+    <string name="kind_line">Line</string>
+    <string name="kind_other">Other</string>
+
+    <!-- Engine monitor -->
+    <string name="home_engine_section">INPUT MONITOR</string>
+    <string name="engine_permission_denied">Microphone access is off. Enable it in system settings to monitor the input.</string>
+    <string name="engine_error_generic">Audio input could not be opened. Another app may be using the microphone.</string>
+    <string name="engine_unavailable_title">Native engine unavailable</string>
+    <string name="engine_unavailable_body">The native audio engine could not be loaded on this device.</string>
+    <string name="engine_idle_title">Input monitor off</string>
+    <string name="engine_idle_body">Check a live microphone before arming a measurement. Only relative input level is shown in this foundation build.</string>
+    <string name="engine_starting_title">Opening audio input…</string>
+    <string name="engine_starting_body">Negotiating sample rate and buffer with Android and Oboe.</string>
+    <string name="engine_error_title">Input needs attention</string>
+    <string name="engine_active_caption">RMS · smoothed 125 ms</string>
+    <string name="engine_peak_label">Peak %1$s dBFS</string>
+    <string name="engine_fact_rate">SAMPLE RATE</string>
+    <string name="engine_fact_audio">CONNECTED AUDIO</string>
+    <string name="engine_no_endpoints">No audio endpoints reported</string>
+    <string name="engine_active_input_fallback">Active input</string>
+    <string name="engine_more_inputs" tools:ignore="PluralsCandidate">%1$s +%2$d more</string>
+    <plurals name="engine_outputs_only">
+        <item quantity="one">%1$d output connected</item>
+        <item quantity="other">%1$d outputs connected</item>
+    </plurals>
+    <string name="engine_dbfs_unit">dBFS</string>
+    <string name="engine_level_chart_description">Live input level history, relative dBFS</string>
+    <string name="engine_error_detail_suffix">Technical detail: %1$s</string>
+
+    <!-- Phase 2: Real-Time Analyzer -->
+    <string name="rta_graph_heading">LIVE SPECTRUM</string>
+    <string name="rta_graph_title_bands">%1$s-octave spectrum</string>
+    <string name="rta_graph_title_fft">Hann FFT spectrum</string>
+    <string name="rta_graph_title_bands_weighted">%1$s-weighted %2$s-octave spectrum</string>
+    <string name="rta_graph_title_fft_weighted">%1$s-weighted Hann FFT spectrum</string>
+    <string name="rta_status_frozen">FROZEN</string>
+    <string name="rta_action_freeze">Freeze</string>
+    <string name="rta_action_resume">Resume</string>
+    <string name="rta_action_clear_cursor">Clear</string>
+    <string name="rta_peak_label">PEAK</string>
+    <string name="rta_cursor_label">CURSOR</string>
+    <string name="rta_cursor_empty">Tap the graph to place a cursor.</string>
+    <string name="rta_level_note">Relative dBFS · not calibrated SPL.</string>
+    <string name="rta_graph_description_bands">Live fractional-octave spectrum, relative dBFS</string>
+    <string name="rta_graph_description_spectrum">Live Hann FFT spectrum, relative dBFS</string>
+    <string name="rta_graph_description_frozen">Frozen spectrum, relative dBFS</string>
+    <string name="rta_waiting_title">Waiting for the first FFT frame</string>
+    <string name="rta_waiting_body">The input is live. A windowed block is being collected at the selected size.</string>
+    <string name="rta_off_title">Spectrum is off</string>
+    <string name="rta_off_body">Start the input to measure the live spectrum. Nothing is shown until real input is available.</string>
+    <string name="rta_meta_bands">%1$s · %2$s FFT · %3$s octave</string>
+    <string name="rta_meta_fft">%1$s · %2$s FFT · %3$s bin</string>
+    <string name="rta_controls_heading">ANALYSIS</string>
+    <string name="rta_display_label">DISPLAY</string>
+    <string name="rta_display_bands">Bands</string>
+    <string name="rta_display_fft">FFT</string>
+    <string name="rta_scale_label">AMPLITUDE RANGE</string>
+    <string name="rta_scale_60">60 dB</string>
+    <string name="rta_scale_90">90 dB</string>
+    <string name="rta_scale_120">120 dB</string>
+    <string name="rta_weighting_label">WEIGHTING</string>
+    <string name="rta_weighting_hint">A or C weighting is applied to each FFT bin in the frequency domain.</string>
+    <string name="rta_averaging_label">AVERAGING</string>
+    <string name="rta_averaging_off">None</string>
+    <string name="rta_averaging_half">Fast</string>
+    <string name="rta_averaging_two">Slow</string>
+    <string name="rta_averaging_hint">None follows every FFT frame. Fast and Slow apply exponential averaging to the power spectrum.</string>
+    <string name="rta_fft_label">FFT SIZE</string>
+    <string name="rta_fft_hint" tools:ignore="PluralsCandidate">Periodic Hann window · 50% overlap · tone-calibrated spectrum.</string>
+    <string name="rta_bands_label">BANDS</string>
+    <string name="rta_bands_hint">Bands narrower than one FFT bin are omitted rather than guessed.</string>
+    <string name="rta_peak_hold_label">PEAK HOLD</string>
+    <string name="rta_peak_hold_on">12 dB/s decay</string>
+    <string name="rta_peak_hold_off">Off — trace only</string>
+    <string name="rta_reset_peak">Reset</string>
+    <string name="rta_band_1_1">1/1</string>
+    <string name="rta_band_1_3" tools:ignore="TypographyFractions">1/3</string>
+    <string name="rta_band_1_6">1/6</string>
+    <string name="rta_fft_2k">2K</string>
+    <string name="rta_fft_4k">4K</string>
+    <string name="rta_fft_8k">8K</string>
+    <string name="rta_fft_16k">16K</string>
+    <string name="rta_frozen_input_stopped">Input stopped. Resume to follow the live signal again, then start the input if needed.</string>
+    <string name="rta_off_settings_hint">Analysis settings are saved and will apply when the input starts.</string>
+    <string name="rta_settings_note">Settings are saved and apply immediately to the running FFT.</string>
+    <string name="rta_footer_note" tools:ignore="PluralsCandidate">FFT and band analysis run in the native engine. Hann window · 50% overlap. Bands narrower than one FFT bin are omitted. Levels are relative dBFS, never calibrated SPL.</string>
+    <!-- Phase 3: SPL Meter -->
+    <string name="spl_hero_eyebrow">SOUND PRESSURE LEVEL</string>
+    <string name="spl_calibrated_badge">CALIBRATED</string>
+    <string name="spl_uncalibrated_badge">UNCALIBRATED</string>
+    <string name="spl_mode_calibrated">%1$s-weighted · %2$s</string>
+    <string name="spl_uncalibrated_mode">%1$s-weighted · %2$s · relative</string>
+    <string name="spl_time_fast">Fast</string>
+    <string name="spl_time_slow">Slow</string>
+    <string name="spl_unit_db_spl">dB SPL</string>
+    <string name="spl_uncalibrated_caption">Calibration required</string>
+    <string name="spl_off_title">SPL meter is off</string>
+    <string name="spl_off_body">Start the input to measure sound pressure. Calibrated dB SPL is shown only from real input.</string>
+    <string name="spl_starting_title">Opening the microphone</string>
+    <string name="spl_starting_body">Waiting for the first measured block from the input.</string>
+    <string name="spl_waiting_title">Waiting for the first measurement block</string>
+    <string name="spl_waiting_body">The input is live. The SPL detectors publish as soon as real samples arrive.</string>
+    <string name="spl_below_floor">Below measurement floor</string>
+    <string name="spl_metric_max">Max</string>
+    <string name="spl_metric_min">Min</string>
+    <string name="spl_metric_peak">Peak</string>
+    <string name="spl_metric_leq">Leq</string>
+    <string name="spl_metric_elapsed">Elapsed</string>
+    <string name="spl_metrics_note">Max and Min follow the selected time weighting. Peak is the largest weighted sample; Leq is the energy average since reset.</string>
+    <string name="spl_reset">Reset</string>
+    <string name="spl_save_run">Save run</string>
+    <string name="spl_clear_calibration">Clear calibration</string>
+    <string name="spl_calibrate">Calibrate</string>
+    <string name="spl_edit_calibration">Edit calibration</string>
+    <string name="spl_calibration_heading">CALIBRATION</string>
+    <string name="spl_calibration_required_title">No active calibration</string>
+    <string name="spl_calibration_required_body">SPL is shown only with an active reference. Use a steady known reference level — for example a 94 dB calibrator at 1 kHz — then capture its live Z-weighted Fast reading.</string>
+    <string name="spl_calibration_active_title">Calibration active</string>
+    <string name="spl_calibration_offset_label">Offset</string>
+    <string name="spl_calibration_reference_line">%1$s dB SPL at %2$s dBFS · Z · Fast</string>
+    <string name="spl_calibration_offset_value">%1$s dB</string>
+    <string name="spl_calibration_set_at">Set %1$s</string>
+    <string name="spl_calibration_note">Note: %1$s</string>
+    <string name="spl_calibration_live_reference">Live reference · Z · Fast</string>
+    <string name="spl_calibration_need_live">Start input with a steady reference to calibrate or recalibrate. Clearing calibration is always available.</string>
+    <string name="spl_calibration_floor_warning">The reference reading is too low to calibrate. Raise the reference signal above %1$s dBFS.</string>
+    <string name="spl_calibration_disclaimer">A calibration is one scalar offset. It does not certify this phone as a class-rated sound level meter.</string>
+    <string name="spl_dialog_title">Set SPL calibration</string>
+    <string name="spl_dialog_intro">Capture a steady reference with a known sound pressure level. The offset is set from the current live Z-weighted Fast reading. A 1 kHz calibrator is recommended.</string>
+    <string name="spl_dialog_measured_label">Measured reference · Z · Fast</string>
+    <string name="spl_dialog_measuring">Waiting for a live reference reading…</string>
+    <string name="spl_dialog_cal_level_label">Calibrator / reference level (dB SPL)</string>
+    <string name="spl_dialog_cal_level_error">Enter a value between 40 and 160 dB SPL.</string>
+    <string name="spl_dialog_note_label">Note (optional)</string>
+    <string name="spl_dialog_note_placeholder">e.g. 94 dB calibrator, bench setup</string>
+    <string name="spl_dialog_cancel">Cancel</string>
+    <string name="spl_dialog_save">Save calibration</string>
+    <string name="spl_dialog_failed">Calibration could not be saved. Keep the reference live and above the measurement floor, then try again.</string>
+    <string name="spl_dialog_floor_error">The live reference is below the usable calibration range. Raise it first.</string>
+    <string name="spl_controls_heading">ANALYSIS</string>
+    <string name="spl_weighting_label">FREQUENCY WEIGHTING</string>
+    <string name="spl_weighting_hint">A is typical for environmental SPL. C keeps more low-frequency energy. Z is a true bypass.</string>
+    <string name="spl_time_weighting_label">TIME WEIGHTING</string>
+    <string name="spl_time_weighting_hint">Fast uses a 125 ms RMS detector. Slow uses 1 s. Peak is the largest weighted sample since reset.</string>
+    <string name="spl_footer_note">SPL is derived from a user-entered calibration offset. This is a measurement aid, not a certified or class-rated sound level meter.</string>
+    <string name="spl_weighting_fallback_note">This input sample rate uses the plain bilinear weighting fallback; high-frequency weighting accuracy may be reduced.</string>
+    <string name="spl_weighting_fit_note" tools:ignore="TypographyDashes">Weighting design: IEC 61672-1 fitted to this sample rate · not a certified instrument.</string>
+    <string name="spl_history_heading">SAVED RUNS</string>
+    <string name="spl_history_empty">No saved runs. Calibrate, measure, then tap Save run to keep a snapshot.</string>
+    <string name="spl_history_clear">Clear history</string>
+    <!-- Phase 4: Signal Generator -->
+    <string name="generator_overline">OUTPUT SIGNAL</string>
+    <string name="generator_unit_dbfs_rms">dBFS RMS</string>
+    <string name="generator_action_start_output">Start output</string>
+    <string name="generator_action_stop_output">Stop output</string>
+    <string name="generator_running_title">Output live</string>
+    <string name="generator_running_body">Output is live. Sine frequency changes apply without reopening; level, waveform, sweep and route stay locked until Stop output.</string>
+    <string name="generator_running_hint">Playing. Sine frequency can change while playing; level and waveform stay locked until Stop.</string>
+    <string name="generator_override_starting_body">Opening the selected Android output with the configured stream format…</string>
+    <string name="generator_invalid_not_saved">Invalid entries are not saved; output uses the last valid value.</string>
+    <string name="generator_status_error">OUTPUT ERROR</string>
+    <string name="generator_idle_title">No output stream is open</string>
+    <string name="generator_idle_body">Start output to send the selected digital test signal to the chosen Android route. Digital stream levels are not calibrated acoustic output.</string>
+    <string name="generator_error_title">Output stream could not open</string>
+    <string name="generator_error_body">The selected route may be busy, disconnected or unsupported for this stream format. Check the output route in Settings before trying again.</string>
+    <string name="generator_stream_heading">ACTUAL OUTPUT</string>
+    <string name="generator_stream_idle">No output stream is open.</string>
+    <string name="generator_stream_starting">Opening the selected output…</string>
+    <string name="generator_stream_unavailable">The native output engine is unavailable on this device.</string>
+    <string name="generator_stream_device">ROUTED TO</string>
+    <string name="generator_stream_format">STREAM FORMAT</string>
+    <string name="generator_stream_format_value">%1$s · %2$d ch · %3$d-frame burst · %4$s</string>
+    <string name="generator_stream_rendered">RENDERED</string>
+    <string name="generator_stream_rendered_value">%1$s frames · %2$s</string>
+    <string name="generator_stream_measured">MEASURED STREAM LEVEL</string>
+    <string name="generator_stream_measured_value">RMS %1$s dBFS · Peak %2$s dBFS</string>
+    <string name="generator_stream_health">HEALTH</string>
+    <string name="generator_stream_health_value" tools:ignore="PluralsCandidate">%1$d xruns · %2$d clipped samples</string>
+    <string name="generator_stream_signal">SIGNAL</string>
+    <string name="generator_stream_signal_on">Active</string>
+    <string name="generator_stream_signal_off">Silent</string>
+    <string name="generator_stream_shared">Shared</string>
+    <string name="generator_stream_exclusive">Exclusive</string>
+    <string name="generator_route_heading">OUTPUT ROUTING</string>
+    <string name="generator_route_missing">The saved output is not connected. Choose System default or another route in Settings before starting output.</string>
+    <string name="generator_route_locked">Stop output to change the route, waveform, sweep or level. Sine frequency can be changed while live.</string>
+    <string name="generator_route_none">No explicit outputs reported. System default is still available.</string>
+    <string name="generator_route_system_default">System default</string>
+    <string name="generator_route_system_default_body">Android chooses the active output route.</string>
+    <string name="generator_route_actual_default">Android default</string>
+    <string name="generator_route_unknown_device">Output #%1$d</string>
+    <string name="generator_controls_heading">SIGNAL</string>
+    <string name="generator_waveform_label">WAVEFORM</string>
+    <string name="generator_waveform_sine">Sine</string>
+    <string name="generator_waveform_white">White</string>
+    <string name="generator_waveform_pink">Pink</string>
+    <string name="generator_waveform_sweep">Sweep</string>
+    <string name="generator_waveform_hint">Sine and sweeps are deterministic tones. White and pink noise use a seeded, bounded generator that repeats for each stream start.</string>
+    <string name="generator_frequency_label">Frequency (Hz)</string>
+    <string name="generator_sine_frequency_label">SINE FREQUENCY</string>
+    <string name="generator_ruler_hint">Drag the ruler to tune from 20 Hz to 20 kHz. Sine frequency changes apply while playing.</string>
+    <string name="generator_frequency_hint">20 to 20000 Hz. Sine frequency can be changed live without reopening the output stream.</string>
+    <string name="generator_frequency_error">Enter a frequency from 20 to 20000 Hz.</string>
+    <string name="generator_noise_body">White noise has equal energy per Hz. Pink noise has equal energy per octave. Its noise ceiling is lower than a tone because the crest factor is higher.</string>
+    <string name="generator_sweep_curve_label">SWEEP CURVE</string>
+    <string name="generator_sweep_linear">Linear</string>
+    <string name="generator_sweep_log">Logarithmic</string>
+    <string name="generator_sweep_start_label">Start (Hz)</string>
+    <string name="generator_sweep_end_label">End (Hz)</string>
+    <string name="generator_sweep_duration_label">Duration (s)</string>
+    <string name="generator_sweep_error">Enter start and end from 20 to 20000 Hz, with start below end.</string>
+    <string name="generator_sweep_duration_error">Enter a duration from 0.1 to 60 s.</string>
+    <string name="generator_sweep_hint">The sweep loops with continuous phase for the configured duration. Smooth starts and stops avoid steps at the output boundary.</string>
+    <string name="generator_level_label">Level (dBFS RMS)</string>
+    <string name="generator_level_fader_hint">Digital stream RMS target. Locked while output is running.</string>
+    <string name="generator_level_hint">Digital stream RMS target. Range: −80.0 to −4.0 dBFS RMS for sine/sweep; −80.0 to −18.0 dBFS RMS for noise.</string>
+    <string name="generator_level_error">Enter a level from −80.0 to %1$s dBFS RMS for this waveform.</string>
+    <string name="generator_high_level_notice">High-level output requires confirmation. Start low and check the complete signal path first.</string>
+    <string name="generator_high_level_confirm">I understand this may produce a loud test signal.</string>
+    <string name="generator_focus_denied">Audio focus was denied. Another app may be controlling media playback; output was not started.</string>
+    <string name="generator_focus_lost">Output stopped because audio focus was lost or another app took over playback.</string>
+    <string name="generator_footer_note">Digital stream levels (dBFS RMS), not calibrated acoustic output. Output is foreground-only and fades over 20 ms. Leaving SPECTRA stops it. Output route is chosen in Settings.</string>
+    <string name="generator_safety_note">Ceiling: sine/sweep ≤ −4.0 dBFS RMS, noise ≤ −18.0 dBFS RMS, hard sample limit ±0.98 FS. Loudness still depends on Android volume, route and hardware.</string>
+    <string name="dashboard_overline">REALTIME ANALYSIS</string>
+    <string name="dashboard_pause">Pause</string>
+    <string name="dashboard_resume">Resume</string>
+    <string name="dashboard_status_starting">STARTING</string>
+    <string name="dashboard_status_paused">PAUSED</string>
+    <string name="dashboard_status_error">MIC ERROR</string>
+    <string name="dashboard_status_denied">MIC OFF</string>
+    <string name="dashboard_status_unavailable">UNAVAILABLE</string>
+    <string name="dashboard_permission_title">Microphone access is off</string>
+    <string name="dashboard_permission_body">Allow the microphone once and SPECTRA opens the input automatically for RTA, SPL and Spectro — no Start button needed.</string>
+    <string name="dashboard_permission_denied">Microphone access was denied. Enable it here or in Android app settings to start the view.</string>
+    <string name="dashboard_enable_microphone">Enable microphone</string>
+    <string name="dashboard_open_settings">App settings</string>
+    <string name="dashboard_toggle_rta">RTA</string>
+    <string name="dashboard_toggle_spl">SPL</string>
+    <string name="dashboard_toggle_spectro">Spectro</string>
+    <string name="dashboard_toggle_description">%1$s graph %2$s</string>
+    <string name="dashboard_toggle_on">on</string>
+    <string name="dashboard_toggle_off">off</string>
+    <string name="dashboard_module_hidden_title">All graphs hidden</string>
+    <string name="dashboard_module_hidden_body">Use the RTA, SPL and Spectro toggles above to bring a graph back. Input continues while the dashboard is open.</string>
+    <string name="dashboard_spl_estimate_badge">ESTIMATE</string>
+    <string name="dashboard_spl_estimate_note">Uncalibrated phone-microphone estimate, not a calibrated SPL reading.</string>
+    <string name="dashboard_open">Open</string>
+    <string name="dashboard_open_rta_description">Open the full RTA workspace</string>
+    <string name="dashboard_open_spl_description">Open the SPL workspace to calibrate or edit settings</string>
+    <string name="dashboard_rta_waiting">Waiting for the first FFT frame…</string>
+    <string name="dashboard_rta_banding_description">RTA band resolution, %1$s octave. Change banding.</string>
+    <string name="dashboard_averaging_short">AVG</string>
+    <string name="dashboard_averaging_description">Averaging, %1$s. Change averaging.</string>
+    <string name="dashboard_spl_weighting_short">WEIGHT</string>
+    <string name="dashboard_spl_weighting_description">SPL frequency weighting, %1$s. Change SPL frequency weighting.</string>
+    <string name="dashboard_spl_weighting_z">Z-WEIGHTED</string>
+    <string name="dashboard_spl_weighting_a">A-WEIGHTED</string>
+    <string name="dashboard_spl_weighting_c">C-WEIGHTED</string>
+    <string name="dashboard_spl_waiting">Waiting for input…</string>
+    <string name="dashboard_spectro_waiting">Building waterfall from FFT frames…</string>
+    <string name="dashboard_paused_overlay">Paused · Resume to continue</string>
+    <string name="dashboard_rta_chart_description">RTA, %1$s-octave bands, relative dBFS, peak %2$s. Drag horizontally to inspect frequencies.</string>
+    <string name="dashboard_spectro_chart_description">Spectro waterfall from recent measured FFT frames, 20 Hz to 20 kHz, newest at the bottom moving upward, smoothed across frequency and time</string>
+    <string name="dashboard_spl_gauge_description">%1$s, %2$.1f decibels, %3$s</string>
+    <string name="dashboard_spl_gauge_empty_description">%1$s, waiting for input</string>
+    <string name="dashboard_spl_estimate_accessibility">uncalibrated phone microphone estimate</string>
+    <string name="dashboard_spl_calibrated_accessibility">calibrated</string>
+    <string name="dashboard_input_error_title">Input is not running</string>
+    <string name="dashboard_input_error_retry">Tap Resume to retry opening the input.</string>
+    <!-- Phase 5: Transfer Function -->
+    <string name="transfer_overline">DUAL-CHANNEL H1 TRANSFER</string>
+    <string name="transfer_waiting_title">Waiting for stereo input</string>
+    <string name="transfer_live_title">Live H1 estimate</string>
+    <string name="transfer_starting_body">Opening a two-channel input stream…</string>
+    <string name="transfer_dual_unavailable_title">Dual-channel capture unavailable</string>
+    <string name="transfer_mono_body">The input opened with %1$d channel. Connect a stereo USB interface with independent inputs, choose it in Settings → Microphone, then retry. Channel 1 is reference; channel 2 is measurement.</string>
+    <string name="transfer_engine_error_body">The selected input could not open as a two-channel stream. Check the device and retry.</string>
+    <string name="transfer_permission_body">Microphone access is required for dual-channel capture.</string>
+    <string name="transfer_idle_body">Dual-channel capture has not started. Retry to open the selected input as stereo.</string>
+    <string name="transfer_retry">Retry dual-channel capture</string>
+    <string name="transfer_stream_hint">Channel 1 = reference · channel 2 = measurement · %1$.1f kHz · %2$s FFT</string>
+    <string name="transfer_delay_label">ESTIMATED DELAY</string>
+    <string name="transfer_delay_value">%1$s ms</string>
+    <string name="transfer_delay_support">%1$d samples · cross-correlation %2$d%%</string>
+    <string name="transfer_delay_aligned">Reference aligned by %1$d samples.</string>
+    <string name="transfer_delay_positive">Positive delay means channel 2 lags channel 1.</string>
+    <string name="transfer_coherence_label">COHERENCE</string>
+    <string name="transfer_coherence_summary">%1$d%% of bins ≥ 0.75</string>
+    <string name="transfer_quality_usable">Usable</string>
+    <string name="transfer_quality_caution">Caution</string>
+    <string name="transfer_quality_unreliable">Unreliable</string>
+    <string name="transfer_quality_duplicate">Verify channels</string>
+    <string name="transfer_quality_waiting">Waiting for averaged frames</string>
+    <string name="transfer_identical_channels_body">Channels appear identical (0 dB gain, coherence 1.00, zero-sample delay). A built-in mic may be duplicated into both channels. Use a stereo USB interface with independent inputs, or a loopback path with a known delay/filter, before trusting this response.</string>
+    <string name="transfer_response_label">H1 RESPONSE</string>
+    <string name="transfer_legend_magnitude">Magnitude dB</string>
+    <string name="transfer_legend_phase">Phase °</string>
+    <string name="transfer_legend_coherence">Coherence</string>
+    <string name="transfer_captured_legend">Captured trace</string>
+    <string name="transfer_readout">%1$s · %2$s dB · %3$s° · γ² %4$.2f</string>
+    <string name="transfer_readout_unreliable">%1$s · low coherence; magnitude and phase are not reliable</string>
+    <string name="transfer_fft_label">FFT SIZE</string>
+    <string name="transfer_fft_2k">2K</string>
+    <string name="transfer_fft_4k">4K</string>
+    <string name="transfer_fft_8k">8K</string>
+    <string name="transfer_fft_16k">16K</string>
+    <string name="transfer_averaging_label">AVERAGING</string>
+    <string name="transfer_averaging_fast">Fast 0.5 s</string>
+    <string name="transfer_averaging_slow">Slow 2 s</string>
+    <string name="transfer_averaging_hint">Exponential smoothing of cross and auto spectra over 50%-overlap Hann blocks.</string>
+    <string name="transfer_align_label">Align reference to measured delay</string>
+    <string name="transfer_align_hint">Shifts the reference window by the captured integer delay and resets averaging.</string>
+    <string name="transfer_reset_average">Reset averaging</string>
+    <string name="transfer_capture_trace">Capture trace</string>
+    <string name="transfer_clear_traces">Clear traces</string>
+    <string name="transfer_traces_label">CAPTURED TRACES</string>
+    <string name="transfer_traces_summary">%1$d captured · latest delay %2$s ms · %3$d samples</string>
+    <string name="transfer_no_traces">No captured traces. Capture freezes the current live frame for comparison.</string>
+    <string name="transfer_footer">Dual-channel H1 estimate from real stereo input: |Sxy/Sxx| magnitude, wrapped phase and ordinary coherence |Sxy|²/(Sxx·Syy). Not a calibrated acoustic response.</string>
+    <string name="transfer_graph_description">H1 magnitude, phase and coherence from 20 Hz to 20 kHz. Tap to choose a frequency.</string>
+    <!-- Phase 6: Impulse Response -->
+    <string name="impulse_overline">PHASE 6 · TIME DOMAIN</string>
+    <string name="impulse_waiting_title">Waiting for dual-channel input</string>
+    <string name="impulse_ready_title">Capture an impulse response</string>
+    <string name="impulse_result_title">Captured IR</string>
+    <string name="impulse_waiting_h1">Waiting for averaged dual-channel H1 frames…</string>
+    <string name="impulse_intro">Reconstruct the time-domain impulse response from the live dual-channel H1. Bins below coherence 0.50 are excluded, then magnitude and phase are inverse transformed. Capture freezes this estimate; no test stimulus is generated here.</string>
+    <string name="impulse_source_summary">%1$s FFT · %2$.1f ms IR window · %3$.1f kHz · coherence ≥ %4$.2f accepted on %5$d%% of bins</string>
+    <string name="impulse_capture">Capture IR</string>
+    <string name="impulse_recapture">Recapture IR</string>
+    <string name="impulse_clear">Clear IR</string>
+    <string name="impulse_previous_legend">Compare · previous capture (thin grey)</string>
+    <string name="impulse_arrival_label">ARRIVAL TIME</string>
+    <string name="impulse_arrival_value">%1$.3f ms</string>
+    <string name="impulse_arrival_support">Direct energy peak · sample %1$d</string>
+    <string name="impulse_rt60_label">RT60 ESTIMATE</string>
+    <string name="impulse_rt60_t30">T30 Schroeder fit</string>
+    <string name="impulse_rt60_t20">T20 fallback · limited decay range</string>
+    <string name="impulse_rt60_edt">EDT only · no full decay fit</string>
+    <string name="impulse_rt60_none">Not enough decay tail</string>
+    <string name="impulse_rt60_value">%1$.3f s</string>
+    <string name="impulse_decay_label">DECAY FIT</string>
+    <string name="impulse_edt">EDT</string>
+    <string name="impulse_t20">T20</string>
+    <string name="impulse_t30">T30</string>
+    <string name="impulse_not_available">—</string>
+    <string name="impulse_reflections_label">REFLECTIONS</string>
+    <string name="impulse_reflections_empty">No reflections above −24 dB after the direct arrival.</string>
+    <string name="impulse_reflection_time">+%1$.2f ms</string>
+    <string name="impulse_reflection_level">%1$.1f dB</string>
+    <string name="impulse_reflection_distance">+%1$.2f m</string>
+    <string name="impulse_reflection_help">Relative to the direct arrival; extra distance uses c = 343 m/s. Peak threshold −24 dB.</string>
+    <string name="impulse_footer">IR = inverse FFT of coherence-gated H1. ETC = 10 log10 of smoothed squared impulse energy (0.8 ms energy window). Arrival and reflections use ETC peaks; RT60 uses Schroeder backward integration over the captured window. Not calibrated acoustic metrology.</string>
+    <string name="impulse_low_coherence">Less than half of measured bins passed the coherence gate. This IR is unreliable — verify channels in Transfer Function and improve the measurement.</string>
+    <string name="impulse_graph_description">Bipolar impulse response waveform and energy-time curve in decibels over the captured impulse window, with direct arrival and reflection markers.</string>
+    <!-- Phase 7: Sessions and reporting -->
+    <string name="sessions_new">New session</string>
+    <string name="sessions_new_dialog_title">Create session</string>
+    <string name="sessions_edit_dialog_title">Edit name and notes</string>
+    <string name="sessions_name_label">Session name</string>
+    <string name="sessions_notes_label">Notes (optional)</string>
+    <string name="sessions_create">Create</string>
+    <string name="sessions_cancel">Cancel</string>
+    <string name="sessions_save">Save</string>
+    <string name="sessions_trace_count">%1$d trace(s)</string>
+    <string name="sessions_library_footer">Stored locally in Room · Room database v2 with explicit v1→v2 notes migration · traces are frozen snapshots of real measured data.</string>
+    <string name="sessions_detail_overline">SESSION DETAIL</string>
+    <string name="sessions_back">← All sessions</string>
+    <string name="sessions_loading">Opening session…</string>
+    <string name="sessions_edit">Edit name and notes</string>
+    <string name="sessions_delete_session">Delete session</string>
+    <string name="sessions_delete_trace">Delete</string>
+    <string name="sessions_edit_trace">Edit</string>
+    <string name="sessions_edit_trace_title">Edit trace</string>
+    <string name="sessions_trace_title_label">Trace title</string>
+    <string name="sessions_trace_note_label">Trace note (optional)</string>
+    <string name="sessions_notes_heading">NOTES</string>
+    <string name="sessions_no_notes">No notes yet. Add context such as room, input device or measurement conditions.</string>
+    <string name="sessions_export_heading">EXPORT</string>
+    <string name="sessions_export_csv">Export CSV</string>
+    <string name="sessions_export_report">Export SVG report</string>
+    <string name="sessions_export_hint">Files are written to Android/data/com.spectra.app/files/Documents/spectra-exports. CSV contains every stored sample; the self-contained SVG report includes real charts.</string>
+    <string name="sessions_traces_heading">SAVED TRACES</string>
+    <string name="sessions_no_traces">No traces yet. Capture a trace in Transfer Function or Impulse Response and use the save button there.</string>
+    <string name="sessions_select_compare">Select for overlay</string>
+    <string name="sessions_deselect_compare">Selected · tap to remove</string>
+    <string name="sessions_compare_heading">COMPARE OVERLAY</string>
+    <string name="sessions_compare_hint">Select up to three traces of the same kind to overlay their measured curves.</string>
+    <string name="sessions_compare_empty">Select a Transfer or Impulse trace above to draw the comparison.</string>
+    <string name="sessions_compare_mixed">Overlay needs traces of one kind. Clear the selection to choose another kind.</string>
+    <string name="sessions_compare_selected">%1$d selected</string>
+    <string name="sessions_clear_selection">Clear selection</string>
+    <string name="sessions_compare_description">Overlay chart of selected saved traces from this session.</string>
+    <string name="sessions_delete_confirm_title">Delete session?</string>
+    <string name="sessions_delete_confirm_body">Delete “%1$s” and its %2$d saved trace(s) from this device? This cannot be undone.</string>
+    <string name="sessions_trace_delete_confirm_title">Delete trace?</string>
+    <string name="sessions_trace_delete_confirm_body">Remove “%1$s” from this session? This cannot be undone.</string>
+    <string name="sessions_delete">Delete</string>
+    <string name="session_picker_title">Save trace to session</string>
+    <string name="session_picker_subtitle">Choose an existing Room session or create a named one for this real captured trace.</string>
+    <string name="session_picker_empty">No sessions yet — create the first one below.</string>
+    <string name="session_new_name_label">New session name</string>
+    <string name="session_picker_create_and_save">Create &amp; save</string>
+    <string name="session_cancel">Cancel</string>
+    <string name="transfer_save_to_session">Save captured trace to session…</string>
+    <string name="impulse_save_to_session">Save IR to session…</string>
+    <!-- Phase 7 UI redesign: studio dock + Analyze / RTA / SPL light workspace -->
+    <string name="measurements_studio_overline">WORKSPACE · ANALYSIS</string>
+    <string name="studio_top_kicker">STUDIO · ANALYSIS</string>
+    <string name="studio_footer">Studio workspace · real instruments, honest measurements. Select a tile to open its full workspace.</string>
+</resources>

@@ -1,0 +1,4 @@
+SPECTRA-0.10.0-debug.apk 33384834 bytes
+SHA-256 CA3A95117516D6F2ED91DF65C05E7DAAB14E087982D89D659BE3E6384587AD39
+versionName 0.10.0 (versionCode 13)
+Studio navbar + Analyze/RTA/SPL redesign; Tools removed; black blended dock, level accent play, app accent

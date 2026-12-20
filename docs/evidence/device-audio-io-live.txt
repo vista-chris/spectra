@@ -1,0 +1,40 @@
+﻿On-device evidence — Audio I/O live stream (final APK)
+
+Visible text:
+Audio I/O
+Endpoints reported by Android
+Refresh
+ACTIVE INPUT STREAM
+LIVE
+ROUTED INPUT
+Built-in microphone
+SAMPLE RATE
+48.0 kHz
+CALLBACK
+240 fr
+BURST
+240 fr
+SHARING
+Shared
+XRUNS
+0
+RECONNECTS
+0
+Stop input
+INPUTS
+6 connected
+Built-in microphone
+Built-in · Connected
+IN USE
+CHANNELS
+1 / 2 ch
+SAMPLE RATES
+8 / 16 / 32 / 44.1 / 48 kHz
+Built-in microphone
+Built-in · Connected
+CHANNELS
+1 / 2 ch
+SAMPLE RATES
+8 / 16 / 32 / 44.1 / 48 kHz
+24117RN76G
+Telephony · Connected

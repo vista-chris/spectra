@@ -1,0 +1,4 @@
+SPECTRA-0.11.0-debug.apk 33425392 bytes
+SHA-256 815512B8BF68EE3568516E341A828E7CE16ADE95F0041181F528A877A55F7BEB
+versionName 0.11.0 (versionCode 15)
+Cardless Analyze/RTA/SPL redesign; Play ripple transition to generator

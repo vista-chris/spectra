@@ -1,0 +1,36 @@
+﻿On-device evidence — Home live input (final APK)
+Device: Xiaomi 24117RN76G (tanzanite_global), Android 16 / API 36, 1080x2400 @ 450 dpi
+Captured via adb screencap + uiautomator after debug auto-start (RECORD_AUDIO granted).
+
+Visible text:
+SPECTRA
+ACOUSTIC MEASUREMENT
+ACOUSTIC WORKSPACE
+Ready when you are.
+A precise workspace for measuring, comparing and understanding sound.
+INPUT MONITOR
+LIVE
+−67.9
+dBFS
+RMS · smoothed 125 ms
+Peak −40.1 dBFS
+SAMPLE RATE
+48.0 kHz
+CONNECTED AUDIO
+Built-in microphone
+Stop input
+Audio I/O
+Input levels are relative dBFS, not calibrated SPL.
+INSTRUMENTS
+View all
+RTA
+Real-time spectrum analysis
+Phase 2 · Up next
+SPL
+Sound pressure level
+Phase 3
+Home
+Measure
+Tools
+Sessions
+Settings

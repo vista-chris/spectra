@@ -1,0 +1,4 @@
+SPECTRA-0.10.1-debug.apk 33326397 bytes
+SHA-256 12452F9B8DCB4588361FCDDC6CAAC7F067821AF5771135F3FA7F21DA9633C2C5
+versionName 0.10.1 (versionCode 14)
+Restored previous Analyze/RTA/SPL designs; studio dock black canvas-blended + 66dp app-accent play

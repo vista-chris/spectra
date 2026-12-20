@@ -1,0 +1,6 @@
+﻿SPECTRA 0.10.0 - final targeted verification summary
+- Final APK: SPECTRA-0.10.0-debug.apk (33384834 bytes), SHA-256 CA3A95117516D6F2ED91DF65C05E7DAAB14E087982D89D659BE3E6384587AD39
+- studioNavigationOpensAnalyzeRtaSplAndGeneratorFromCenterPlay on final APK: OK (1 test), 20.414 s (no Tools tab; center accent play same level; Analyze/RTA/SPL headings; Play -> generator).
+- Earlier focused RTA (13.771 s), SPL (31.984 s), full generator (15.910 s), Sessions regression (27.436 s) passed on 0.10.0; only final palette placement changed after them.
+- Final pages keep active dark background; navbar uses same canvas colour and has no border, so it blends.
+- Per instruction no full suite was run.

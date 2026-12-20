@@ -1,0 +1,61 @@
+﻿On-device manual verification - final 0.4.0 APK, phone 1080x2400 @ 450 dpi, Android 16
+Device media stream volume was 0 during verification (digital stream telemetry remains real).
+
+1) Launch generator via spectra://instrument/generator; persisted route Built-in speaker, waveform White noise, level -60.0 dBFS RMS.
+2) ADB tap on the UI node 'Start output' (bounds [157,971][382,1018]); wait 3 s.
+Visible text (uiautomator dump):
+Signal Generator
+OUTPUT SIGNAL
+White noise
+LIVE
+−60.0
+dBFS RMS
+Output live
+Output is live. Sine frequency changes apply without reopening; level, waveform, sweep and route stay locked until Stop output.
+Stop output
+ACTUAL OUTPUT
+ROUTED TO
+Built-in speaker
+STREAM FORMAT
+48.0 kHz · 2 ch · 960-frame burst · Shared
+RENDERED
+270,720 frames · 0:05.6
+MEASURED STREAM LEVEL
+RMS −60.0 dBFS · Peak −55.2 dBFS
+HEALTH
+0 xruns · 0 clipped samples
+SIGNAL
+Active
+SIGNAL
+WAVEFORM
+Sine
+White
+Pink
+Sweep
+Sine and sweeps are deterministic tones. White and pink noise use a seeded, bounded generator that repeats for each stream start.
+
+3) Press Android Home, wait 1.3 s, relaunch generator via deep link.
+Visible text (uiautomator dump) - output is stopped and no stream is open after backgrounding:
+Signal Generator
+OUTPUT SIGNAL
+White noise
+IDLE
+−60.0
+dBFS RMS
+No output stream is open
+Start output to send the selected digital test signal to the chosen Android route. Digital stream levels are not calibrated acoustic output.
+Start output
+ACTUAL OUTPUT
+No output stream is open.
+SIGNAL
+WAVEFORM
+Sine
+White
+Pink
+Sweep
+Sine and sweeps are deterministic tones. White and pink noise use a seeded, bounded generator that repeats for each stream start.
+White noise has equal energy per Hz. Pink noise has equal energy per octave. Its noise ceiling is lower than a tone because the crest factor is higher.
+LEVEL (DBFS RMS)
+-60
+Level (dBFS RMS)
+Digital stream RMS target. Range: −80.0 to −4.0 dBFS RMS for sine/sweep; −80.0 to −18.0 dBFS RMS for noise.

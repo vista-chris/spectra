@@ -1,0 +1,6 @@
+﻿SPECTRA 0.11.1 - targeted verification summary
+- Final APK: SPECTRA-0.11.1-debug.apk (33326405 bytes), SHA-256 9ABAE32761012FE7627951BEAD913524DA75446F996CA3366E4FD9E188F8F707
+- studioNavigationOpensAnalyzeRtaSplAndGeneratorFromCenterPlay: OK (1 test), 15.231 s.
+- playRippleTransitionAppearsWhileOpeningGenerator: OK (1 test), 4.995 s.
+- Analyze instrument rows reduced to 18sp; Play retains 66dp size and now has a stronger app-accent shadow/glow.
+- Per instruction no full suite was run.

@@ -1,0 +1,14 @@
+﻿Kotlin JVM unit tests (final run)
+- core:model: 7 tests, 0 failures, 0 errors, 0 skipped
+- app: 11 tests, 0 failures, 0 errors, 0 skipped
+Total: 18 tests, 0 failures
+
+Android lint (:app:lintDebug, final run)
+- 0 errors
+- 39 warnings, all from version-update checks (33 GradleDependency, 6 AndroidGradlePluginVersion)
+- toolchain versions are intentionally pinned to the verified matrix (AGP 8.7.3 / Kotlin 2.0.21 / Compose BOM 2024.10.01).
+
+Build
+- :app:assembleDebug = SUCCESS
+- :app:assembleDebugAndroidTest = SUCCESS
+- :app:connectedDebugAndroidTest could not install the test APK on Xiaomi HyperOS (MIUI) because db install of the instrumentation package returned INSTALL_FAILED_USER_RESTRICTED. Tests compile and remain ready for standard Android test runners.

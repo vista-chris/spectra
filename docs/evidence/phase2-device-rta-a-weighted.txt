@@ -1,0 +1,26 @@
+﻿On-device evidence — final 0.2.0 A-weighted 1/24-octave debug-setting check
+Device: Xiaomi 24117RN76G, Android 16 / API 36, 1080x2400 @ 450 dpi
+How: live RTA opened by deep link, input started with debug-only extra after RECORD_AUDIO grant, then debug extras set weighting=A and band resolution=24.
+
+Visible text (uiautomator dump):
+Real-Time Analyzer
+LIVE SPECTRUM
+A-weighted 1/24-octave spectrum
+LIVE
+48.0 kHz · 8K FFT · 1/24 octave
+Stop input
+Freeze
+PEAK
+944 Hz
+−77.4 dBFS
+CURSOR
+Tap the graph to place a cursor.
+Relative dBFS · not calibrated SPL.
+ANALYSIS
+DISPLAY
+Bands
+FFT
+AMPLITUDE RANGE
+60 dB
+90 dB
+120 dB

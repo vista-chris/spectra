@@ -1,0 +1,33 @@
+﻿On-device evidence — final 0.3.0 SPL live input while uncalibrated (ADB debug-start after pm grant)
+Device: Xiaomi 24117RN76G, Android 16 / API 36, 1080x2400 @ 450 dpi
+
+Visible text (uiautomator dump):
+SPL Meter
+SOUND PRESSURE LEVEL
+C-weighted · Slow · relative
+LIVE
+UNCALIBRATED
+Calibration required
+—
+Reset
+Save run
+Stop input
+ELAPSED
+0:04.9
+MAX
+—
+MIN
+—
+PEAK
+—
+LEQ
+—
+Max and Min follow the selected time weighting. Peak is the largest weighted sample; Leq is the energy average since reset.
+CALIBRATION
+No active calibration
+SPL is shown only with an active reference. Use a steady known reference level — for example a 94 dB calibrator at 1 kHz — then capture its live Z-weighted Fast reading.
+LIVE REFERENCE · Z · FAST
+−55.4
+dBFS
+Calibrate
+A calibration is one scalar offset. It does not certify this phone as a class-rated sound level meter.

@@ -1,0 +1,6 @@
+﻿SPECTRA 0.10.1 - targeted verification summary
+- Final APK: SPECTRA-0.10.1-debug.apk (33326397 bytes), SHA-256 12452F9B8DCB4588361FCDDC6CAAC7F067821AF5771135F3FA7F21DA9633C2C5
+- studioNavigationOpensAnalyzeRtaSplAndGeneratorFromCenterPlay: OK (1 test), 14.947 s.
+- Previous Analyze (Measurements + InstrumentSummaryCard + PhaseFoundationCard), SpectraTopAppBar-based RTA/SPL designs restored; Studio redesign chrome removed.
+- Studio bottom dock retained: canvas-blended black/no border, app accent selected tab and centered 66dp accent play button at icon level; opens real generator.
+- Per instruction no full suite was run.

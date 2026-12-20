@@ -1,0 +1,1 @@
+36b-dashboard-rta-banding-1-24.png removed in 0.6.1 because 1/12 and 1/24 OCT bands were removed.

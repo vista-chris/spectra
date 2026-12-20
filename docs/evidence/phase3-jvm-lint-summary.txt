@@ -1,0 +1,17 @@
+﻿Phase 3 final results (app 0.3.0)
+- Native host tests: 3/3 CTest executables passed; 24 test cases (7 core + 10 RTA + 7 SPL).
+- JVM unit tests: 38 tests, 0 failures/errors
+  TEST-com.spectra.model.AudioRouteSnapshotTest.xml: tests=3 failures=0 errors=0
+  TEST-com.spectra.model.EngineStatusTest.xml: tests=2 failures=0 errors=0
+  TEST-com.spectra.model.RtaSettingsTest.xml: tests=3 failures=0 errors=0
+  TEST-com.spectra.model.SplModelTest.xml: tests=7 failures=0 errors=0
+  TEST-com.spectra.model.ThemeModeTest.xml: tests=2 failures=0 errors=0
+  TEST-com.spectra.app.feature.rta.RtaMathTest.xml: tests=5 failures=0 errors=0
+  TEST-com.spectra.app.feature.spl.SplMathTest.xml: tests=5 failures=0 errors=0
+  TEST-com.spectra.app.model.InstrumentCatalogTest.xml: tests=4 failures=0 errors=0
+  TEST-com.spectra.app.ui.format.FormattersTest.xml: tests=7 failures=0 errors=0
+- Android lint :app:lintDebug: BUILD SUCCESSFUL, 0 errors; 39 warnings (33 GradleDependency + 6 AndroidGradlePluginVersion, intentionally pinned toolchain).
+- :app:assembleDebug and :app:assembleDebugAndroidTest succeeded.
+- On-device Compose instrumentation: OK (4 tests), 48.865 s, Xiaomi 24117RN76G Android 16.
+  Tests: navigation; real input monitor; RTA live bands/FFT/stop; SPL uncalibrated -> live -> calibration dialog -> Save -> CALIBRATED -> C/Slow -> Save run -> history -> Clear calibration -> UNCALIBRATED -> Stop input.
+- Final APK: SPECTRA-phase3-debug.apk (31397863 bytes), SHA-256 D1FC239C1F363270568ABF35ED3C602AFF4AA4EACF317CE11D17F116A974B551.

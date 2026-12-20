@@ -1,0 +1,5 @@
+SPECTRA-0.12.0-release.apk 28847747 bytes
+SHA-256 1C348773C02D3C96C30F89607FCACB5833DA8D75AF0D161385272F70C955E937
+versionName 0.12.0 (versionCode 17)
+Release variant signed with local SPECTRA release key (certificate SHA-256 8d84148b15da4f19562fae746b1d46903197e227f75c798ba8d54118e13c41d1)
+pkgFlags on installed release: HAS_CODE ALLOW_CLEAR_USER_DATA (not debuggable)

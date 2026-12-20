@@ -1,0 +1,7 @@
+﻿SPECTRA 0.9.0 - Phase 7 targeted verification summary
+- Final APK: SPECTRA-0.9.0-debug.apk (33436623 bytes), SHA-256 A6ADE2A7D777F6F90F7CF5E68F3BEDA9D85ED3D0D732FCD576AB75961E68A4D5
+- JVM Phase7SessionUnitTest: 5 tests, 0 failures, 0 errors (TraceCodec roundtrip/corruption; CSV every sample; SVG escaped/charts; empty session valid).
+- On-device Phase7SessionStoreTest: OK (2 tests), 0.218 s (v1->v2 migration preserves rows and adds notes; DAO/repository roundtrip, rename, reopen, trace delete, session cascade).
+- On-device sessionsCreateSaveCompareExportAndPersist: OK (1 test), 28.480 s (create named session, edit notes, save two frozen H1 traces from Transfer, reopen, select both and render overlay, export CSV+SVG files, navigate away/back and verify Room rows).
+- On-device primaryNavigationRevealsEverySection: OK (1 test), 26.913 s.
+- Per instruction no full suite was run.

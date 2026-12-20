@@ -1,0 +1,12 @@
+﻿Phase 2 final results (app 0.2.0)
+- JVM unit tests: 26 tests, 0 failures, 0 errors, 0 skipped
+  core:model 10 tests (ThemeMode 2, AudioRouteSnapshot 3, EngineStatus 2, RtaSettings 3)
+  app 16 tests (RtaMath 5, InstrumentCatalog 4, Formatters 7)
+- Native host tests: 2/2 CTest executables passed; 17 test cases total (7 core + 10 RTA)
+- Android lint :app:lintDebug: SUCCESS; 0 errors; 39 warnings all dependency-update advisories
+  (33 GradleDependency + 6 AndroidGradlePluginVersion). Toolchain is intentionally pinned.
+- :app:assembleDebug and :app:assembleDebugAndroidTest succeeded.
+- On-device Compose instrumentation: OK (3 tests), 29.154 s, physical Xiaomi 24117RN76G Android 16.
+  Flow: five-section navigation; real microphone start/telemetry/stop; RTA idle -> live bands ->
+  FFT display -> stop input. Test source: app/src/androidTest/.../Phase1SmokeTest.kt
+- Final APK: SPECTRA-phase2-debug.apk (30,896,319 bytes), SHA-256 B2D3D0352262909421F65BA211BFB91059929ED2B0EB3D5EFD15AEEA8F3E837F.

@@ -1,0 +1,4 @@
+SPECTRA-0.11.1-debug.apk 33326405 bytes
+SHA-256 9ABAE32761012FE7627951BEAD913524DA75446F996CA3366E4FD9E188F8F707
+versionName 0.11.1 (versionCode 16)
+Smaller Analyze instrument-row text (18sp); accent glow/shadow on 66dp Play button

@@ -1,0 +1,6 @@
+﻿SPECTRA 0.8.0 - Phase 6 targeted verification summary
+- Final APK: SPECTRA-0.8.0-debug.apk (33681220 bytes), SHA-256 E54FB85C99C3CB55313746E917C5C5210EC93ACC66F0C5668A04A30AF21FD636
+- ImpulseMath JVM unit tests: 5 tests, 0 failures, 0 errors (synthetic delta/reflection delays and levels; known causal delay; known T60=0.12 s decaying carrier; coherence gating and mono refusal).
+- Focused device impulseResponseCapturesIrChartAndRestoresMono: OK (1 test), 25.166 s (capture, decay/reflections, Recapture with previous-capture compare overlay, mono restore).
+- Focused device primaryNavigationRevealsEverySection on final 0.8.0: OK (1 test), 40.114 s.
+- Per instruction no full suite was run.

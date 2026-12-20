@@ -1,0 +1,7 @@
+﻿SPECTRA 0.5.2 - final verification summary
+- Native host tests: 4/4 CTest executables, 31 cases pass.
+- JVM unit tests: 73 tests, 0 failures/errors (model 29, core audio 3, app 41).
+- Android lint :app:lintDebug: BUILD SUCCESSFUL, 0 errors; warnings: 33 GradleDependency + 28 UnusedResources + 6 AndroidGradlePluginVersion = 67 advisories.
+- :app:assembleDebug and :app:assembleDebugAndroidTest succeeded.
+- On-device instrumentation: OK (5 tests), 113.833 s on Xiaomi 24117RN76G Android 16 / API 36, 1080x2400@450.
+- Final APK: SPECTRA-live-dashboard-0.5.2-debug.apk (32656365 bytes), SHA-256 145EFC8152C1B3ED17348A44B08A395394D5E0B00CDBBFB031D164BACEA59495.

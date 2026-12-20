@@ -1,0 +1,8 @@
+﻿SPECTRA 0.12.0 release smoke verification
+- Built :app:assembleRelease successfully; signed APK verified by apksigner v2.
+- Installed signed release on Xiaomi (replacing debug install); versionName 0.12.0 versionCode 17; not debuggable.
+- Home launched with live dashboard; Analyze UI dump FOUND all eight expected labels/descriptions: Real-Time Analyzer / Real-time spectrum analysis; SPL Meter / Sound pressure level; Transfer Function / Magnitude, phase and coherence; Impulse Response / Impulse response and decay.
+- Tapping Play opened real Signal Generator; UI dump FOUND Signal Generator, OUTPUT SIGNAL, 1 kHz sine.
+- Release app data cleared, RECORD_AUDIO granted, app left installed and phone on launcher. Test APK absent.
+- Focused instrumentation on debug build: studioNavigationOpensAnalyzeRtaSplAndGeneratorFromCenterPlay OK (1 test) 28.932 s; playRippleTransitionAppearsWhileOpeningGenerator OK (1 test) 5.133 s.
+- No full suite was run.

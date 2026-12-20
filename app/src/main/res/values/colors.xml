@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="spectra_background">#09090B</color>
+    <color name="spectra_launcher_background">#09090B</color>
+    <color name="spectra_accent">#F5B85C</color>
+</resources>
