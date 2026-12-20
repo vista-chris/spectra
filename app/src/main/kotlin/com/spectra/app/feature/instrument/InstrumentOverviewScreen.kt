@@ -58,7 +58,7 @@ fun InstrumentOverviewScreen(
     )
     val artShape = RoundedCornerShape(16.dp)
 
-    SpectraPage(contentMaxWidth = 920.dp) {
+    SpectraPage(contentMaxWidth = 920.dp, revealItems = false) {
         item(key = "top-bar") {
             SpectraTopAppBar(
                 title = stringResource(instrument.titleRes),

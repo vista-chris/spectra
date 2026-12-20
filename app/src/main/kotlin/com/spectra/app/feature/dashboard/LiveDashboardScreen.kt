@@ -69,6 +69,7 @@ import com.spectra.app.R
 import com.spectra.app.SpectraUiState
 import com.spectra.app.feature.rta.RtaMath
 import com.spectra.app.ui.format.formatDbFs
+import com.spectra.app.ui.components.Reveal
 import com.spectra.designsystem.components.SectionLabel
 import com.spectra.designsystem.components.SpectraButton
 import com.spectra.designsystem.components.SpectraTextAction
@@ -275,21 +276,23 @@ fun LiveDashboardScreen(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                DashboardModules(
-                    modifier = Modifier.fillMaxWidth().weight(1f),
-                    dashboard = dashboard,
-                    bandFraction = bandFraction,
-                    averaging = averaging,
-                    splWeighting = splWeighting,
-                    rtaFrame = rtaFrame,
-                    splValue = splValue,
-                    history = history,
-                    onOpenRta = onOpenRta,
-                    onOpenSpl = onOpenSpl,
-                    onSelectBandFraction = onSelectBandFraction,
-                    onSelectAveraging = onSelectAveraging,
-                    onSelectSplWeighting = onSelectSplWeighting,
-                )
+                Reveal(index = 0, modifier = Modifier.fillMaxWidth().weight(1f)) {
+                    DashboardModules(
+                        modifier = Modifier.fillMaxSize(),
+                        dashboard = dashboard,
+                        bandFraction = bandFraction,
+                        averaging = averaging,
+                        splWeighting = splWeighting,
+                        rtaFrame = rtaFrame,
+                        splValue = splValue,
+                        history = history,
+                        onOpenRta = onOpenRta,
+                        onOpenSpl = onOpenSpl,
+                        onSelectBandFraction = onSelectBandFraction,
+                        onSelectAveraging = onSelectAveraging,
+                        onSelectSplWeighting = onSelectSplWeighting,
+                    )
+                }
             }
         }
     }

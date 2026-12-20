@@ -72,11 +72,11 @@ fun MeasurementsScreen(
                         )
                         Spacer(Modifier.height(3.dp))
                         Text(
-                            text = stringResource(instrument.quickRes),
+                            text = stringResource(instrument.descriptionRes),
                             color = scheme.onSurfaceVariant,
                             style = MaterialTheme.typography.bodyMedium.copy(
                                 fontSize = 13.sp,
-                                lineHeight = 18.sp,
+                                lineHeight = 19.sp,
                             ),
                         )
                     }

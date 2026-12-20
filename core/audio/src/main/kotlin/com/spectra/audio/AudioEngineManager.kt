@@ -417,7 +417,7 @@ class AudioEngineManager(
 
     companion object {
         const val DEFAULT_SAMPLE_RATE = 48_000
-    private const val FALLBACK_PLATFORM_VERSION = "0.12.0"
+    private const val FALLBACK_PLATFORM_VERSION = "0.13.0"
         private const val ACTIVE_POLL_MS = 50L
         private const val IDLE_POLL_MS = 250L
         private const val RTA_POLL_MS = 50L

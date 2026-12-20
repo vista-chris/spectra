@@ -79,7 +79,7 @@ fun DevicesScreen(
     onOpenAppSettings: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
-    SpectraPage(contentMaxWidth = 920.dp) {
+    SpectraPage(contentMaxWidth = 920.dp, revealItems = false) {
         item(key = "top-bar") {
             SpectraTopAppBar(
                 title = stringResource(R.string.devices_title),

@@ -1,0 +1,9 @@
+﻿SPECTRA 0.13.0 - targeted verification summary
+- Final signed release: SPECTRA-0.13.0-release.apk (28847747 bytes), SHA-256 C5E6FC3B694C293DEFEF504DB0E0252FDD2E9EF0C474197799C629ADB84B919B; apksigner verifies v2; installed non-debuggable on device.
+- studioNavigationOpensAnalyzeRtaSplAndGeneratorFromCenterPlay: OK (1 test), 23.972 s.
+- rtaWorkspaceShowsRealSpectrumAndStopsCleanly: OK (1 test), 14.609 s.
+- splWorkspaceAutoReadsCalibratesMeasuresSavesAndStops: OK (1 test), 34.602 s after scrolling Back control into view (test-only fix).
+- generatorUsesRulerPlayFaderAndSettingsRouting: OK (1 test), 17.882 s.
+- sessionsCreateSaveCompareExportAndPersist: OK (1 test), 27.325 s.
+- Signed release smoke: Home launched, Analyze UI dump found all four full descriptions + titles, Play opened real Signal Generator. App data cleared; test APK absent; phone on launcher.
+- No full suite was run.

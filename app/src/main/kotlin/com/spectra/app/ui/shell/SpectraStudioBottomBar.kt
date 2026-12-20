@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
@@ -25,7 +26,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -83,52 +83,49 @@ fun SpectraStudioBottomBar(
         slots.forEach { destination ->
             if (destination == null) {
                 Box(
-                    modifier = Modifier.weight(1f).fillMaxHeight(),
-                    contentAlignment = Alignment.TopCenter,
+                    modifier = Modifier.weight(1f).fillMaxHeight().padding(bottom = 8.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
                     Box(
-                        modifier = Modifier
-                            .padding(top = 4.dp)
-                            .size(66.dp)
-                            .drawBehind {
-                                val center = Offset(size.width / 2f, size.height / 2f)
-                                val glowRadius = size.minDimension * 0.70f
-                                drawCircle(
-                                    brush = Brush.radialGradient(
-                                        colors = listOf(
-                                            accent.copy(alpha = 0.28f),
-                                            accent.copy(alpha = 0.10f),
-                                            Color.Transparent,
-                                        ),
-                                        center = center,
-                                        radius = glowRadius,
+                        modifier = Modifier.requiredSize(90.dp).drawBehind {
+                            val center = Offset(size.width / 2f, size.height / 2f)
+                            val glowRadius = size.minDimension / 2f
+                            drawCircle(
+                                brush = Brush.radialGradient(
+                                    colorStops = arrayOf(
+                                        0.70f to accent.copy(alpha = 0.24f),
+                                        0.86f to accent.copy(alpha = 0.11f),
+                                        1f to Color.Transparent,
                                     ),
-                                    radius = glowRadius,
                                     center = center,
-                                )
-                            }
-                            .shadow(
-                                elevation = 10.dp,
-                                shape = CircleShape,
-                                ambientColor = accent.copy(alpha = 0.48f),
-                                spotColor = accent.copy(alpha = 0.56f),
+                                    radius = glowRadius,
+                                ),
+                                radius = glowRadius,
+                                center = center,
                             )
-                            .clip(CircleShape)
-                            .background(accent)
-                            .clickable(role = Role.Button) {
-                                onHaptic()
-                                onPlay()
-                            }
-                            .semantics { contentDescription = "Open signal generator" }
-                            .testTag("nav-generator-play"),
+                        },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(
-                            imageVector = SpectraIcons.Play,
-                            contentDescription = null,
-                            tint = onAccent,
-                            modifier = Modifier.size(27.dp),
-                        )
+                        Box(
+                            modifier = Modifier
+                                .size(66.dp)
+                                .clip(CircleShape)
+                                .background(accent)
+                                .clickable(role = Role.Button) {
+                                    onHaptic()
+                                    onPlay()
+                                }
+                                .semantics { contentDescription = "Open signal generator" }
+                                .testTag("nav-generator-play"),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            Icon(
+                                imageVector = SpectraIcons.Play,
+                                contentDescription = null,
+                                tint = onAccent,
+                                modifier = Modifier.size(27.dp),
+                            )
+                        }
                     }
                 }
             } else {

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(spectra_dsp VERSION 0.12.0 LANGUAGES CXX)
+project(spectra_dsp VERSION 0.13.0 LANGUAGES CXX)
 
 option(SPECTRA_BUILD_TESTS "Build host-side tests for the platform-neutral DSP core" OFF)
 

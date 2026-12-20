@@ -1,22 +1,23 @@
 # Verified device screenshots
 
 Captures are from a Xiaomi 24117RN76G running Android 16 (API 36), 1080×2400 @ 450 dpi unless
-noted. **Current release `0.12.0` captures are 30 / 43 / 54 / 57 from the signed release APK
+noted. **Current release `0.13.0` captures are 30 / 43 / 54 from the signed release APK
 (30 / 43 canvas-blended black studio dock with softer accent Play glow,
-centered 66 dp app-accent play at icon level), 54 (cardless Analyze), 55 (cardless RTA), 56
-(cardless SPL), 57 (Signal Generator via center Play), and 58 (real mid-transition Play ripple
+centered 66 dp app-accent play at icon level with symmetric radial halo), 54 (cardless Analyze),
+55 (cardless RTA), 56 (cardless SPL), 57 (Signal Generator via center Play), and 58 (real mid-transition Play ripple
 frame captured during the focused animation test)** from runs on the final APK. Screenshot 54
-reflects 18 sp titles plus the new short descriptions and quieter glow from 0.12.0; 55/56/58 are
-debug captures of the same 0.12.0 UI sources. Earlier 0.10.x
+reflects 18 sp titles plus the full two-sentence descriptions and even glow from 0.13.0; 55/56
+are debug captures of the same 0.13.0 UI sources, 57/58 are previous release/test frames of the
+unchanged UI. Earlier 0.10.x
 captures (restored prior page designs) and 0.9.0 Phase 7 captures (51–53, 04-sessions-empty, 02)
 and older captures remain below as history.
 
-## Current 0.12.0 — signed release, short descriptions, softer Play glow
+## Current 0.13.0 — fuller descriptions, even Play glow, app-wide Reveal animation
 
 | File | Context |
 | --- | --- |
 | [30-dashboard-home-primary.png](30-dashboard-home-primary.png), [43-dashboard-segmented-top.png](43-dashboard-segmented-top.png) | Home with final black canvas-blended dock, no light bar/border, app accent (warm gold on dark) for selected Home and the centered play circle; Play is at the same vertical level as other icons. Tabs: Home · Analyze · center Play · Sessions · Settings; no Tools. |
-| [54-analyze-redesign.png](54-analyze-redesign.png) | Signed-release cardless Analyze/Measurements: `INSTRUMENTS` overline, title, four quiet flat rows with 18 sp titles and the new short descriptions (Real-time spectrum analysis; Sound pressure level; Magnitude, phase and coherence; Impulse response and decay), app-accent arrows, and the softer Play glow. No hero, phase story/progress, badges or cards. |
+| [54-analyze-redesign.png](54-analyze-redesign.png) | Signed-release 0.13.0 cardless Analyze/Measurements: `INSTRUMENTS` overline, title, four quiet flat rows with 18 sp titles and the full two-sentence instrument descriptions, app-accent arrows, and one symmetric soft accent halo around the 66 dp Play button. All pages animate their content in using the Settings Reveal style. No hero, phase story/progress, badges or cards. |
 | [55-rta-redesign.png](55-rta-redesign.png) | Cardless Real-Time Analyzer: graph and compact Peak/Cursor readouts directly on canvas; flat segmented control blocks; hint essays, status pill, footer and Phase progress removed. |
 | [56-spl-redesign.png](56-spl-redesign.png) | Cardless SPL Meter: live value, metrics, calibration, controls and history directly on canvas; hint/footer essays, disclaimer, status pill and Phase progress removed. Functional calibration guidance kept. |
 | [57-generator-via-play.png](57-generator-via-play.png) | Signal Generator reached from the centered app-accent Play button. |

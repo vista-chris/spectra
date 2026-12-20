@@ -91,7 +91,7 @@ fun SettingsScreen(
     onOpenDevices: () -> Unit,
     onHaptic: () -> Unit,
 ) {
-    SpectraPage {
+    SpectraPage(revealItems = false) {
         item(key = "header") {
             SpectraPageHeader(
                 overline = stringResource(R.string.settings_overline),

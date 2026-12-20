@@ -213,7 +213,7 @@
     <string name="settings_frames">Frames captured</string>
     <string name="settings_xruns">Overruns</string>
     <string name="settings_restarts">Reconnects</string>
-    <string name="settings_footer">SPECTRA · 0.12.0 · Cardless Studio</string>
+    <string name="settings_footer">SPECTRA · 0.13.0 · Cardless Studio</string>
 
     <!-- Audio I/O -->
     <string name="devices_title">Audio I/O</string>

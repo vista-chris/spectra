@@ -37,7 +37,7 @@ data class EngineStatus(
     val exclusive: Boolean = false,
     val deviceId: Int? = null,
     val inputPreset: String? = null,
-    val engineVersion: String = "0.12.0",
+    val engineVersion: String = "0.13.0",
     val oboeVersion: String = "unknown",
 ) {
     val isRunning: Boolean get() = phase == EnginePhase.RUNNING

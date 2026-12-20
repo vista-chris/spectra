@@ -1,0 +1,4 @@
+SPECTRA-0.13.0-release.apk 28847747 bytes
+SHA-256 C5E6FC3B694C293DEFEF504DB0E0252FDD2E9EF0C474197799C629ADB84B919B
+versionName 0.13.0 (versionCode 18)
+Signed non-debuggable release; uniform radial Play glow; longer instrument descriptions; SpectraPage automatic Reveal + dashboard Reveal

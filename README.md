@@ -46,19 +46,23 @@ transition are unchanged.
 **Release 0.12.0 — signed release + polish:** short one-line descriptions restored under each
 Analyze instrument (13 sp), Play glow softened to a quiet accent halo, and a signed, non-debuggable
 release APK is published in [`releases/`](releases/SPECTRA-0.12.0-release.apk).
+**Release 0.13.0 — final motion/visual polish:** Play glow is a single perfectly even radial halo
+(no clipped/offset shadow); Analyze shows the full two-sentence description for every instrument;
+all pages now use the Settings-style staggered `Reveal` entrance (Home modules, Analyze, RTA, SPL,
+Generator, Sessions, Transfer, Impulse; existing Settings/Devices/Overview animations retained).
 
 ![SPECTRA live dashboard with SPL, Spectro and RTA](docs/screenshots/25-dashboard-live-all.png)
 
 ![SPECTRA Signal Generator playing with frequency ruler and level fader](docs/screenshots/22-generator-live-sine.png)
 
-> **SPECTRA 0.12.0** (cardless Analyze/RTA/SPL + Play ripple transition). The main page opens the
+> **SPECTRA 0.13.0** (cardless Analyze/RTA/SPL + Play ripple transition + app-wide Reveal). The main page opens the
 > shared microphone automatically after Android permission and shows SPL, Spectro and RTA without a
 > Start tap. The unbadged SPL number without calibration is still an **estimate** at the fixed
 > +120 dB phone-mic reference; use the full SPL workspace for calibrated dB SPL. Phase 5–7
 > (Transfer Function, Impulse Response and Sessions/Reporting) are delivered. Independent external
 > USB/loopback hardware validation and Phase 8 Desktop remain open. See
 > [Live dashboard reference](docs/live-dashboard.md),
-> [0.12.0 verification](docs/release-0.12.0-verification.md), [0.11.1 verification](docs/release-0.11.1-verification.md), [0.11.0 verification](docs/release-0.11.0-verification.md), [0.10.1 verification](docs/release-0.10.1-verification.md), [0.9.0 verification](docs/release-0.9.0-verification.md),
+> [0.13.0 verification](docs/release-0.13.0-verification.md), [0.12.0 verification](docs/release-0.12.0-verification.md), [0.11.1 verification](docs/release-0.11.1-verification.md), [0.11.0 verification](docs/release-0.11.0-verification.md), [0.10.1 verification](docs/release-0.10.1-verification.md), [0.9.0 verification](docs/release-0.9.0-verification.md),
 > [0.8.0 verification](docs/release-0.8.0-verification.md),
 > [0.7.0 verification](docs/release-0.7.0-verification.md), [0.6.1 verification](docs/release-0.6.1-verification.md), [0.6.0 verification](docs/release-0.6.0-verification.md), [Roadmap](docs/roadmap.md),
 > [Generator reference](docs/generator.md), [SPL reference](docs/spl.md) and [RTA reference](docs/rta.md).
@@ -303,11 +307,11 @@ ctest --test-dir engine/dsp/build --output-on-failure
 ```
 
 The runnable **signed release build** is
-[releases/SPECTRA-0.12.0-release.apk](releases/SPECTRA-0.12.0-release.apk) (also
-`SPECTRA-0.12.0-release.apk` in the workspace root): app `0.12.0`, versionCode 17;
-28,847,747 bytes; SHA-256 `1C348773C02D3C96C30F89607FCACB5833DA8D75AF0D161385272F70C955E937`.
+[releases/SPECTRA-0.13.0-release.apk](releases/SPECTRA-0.13.0-release.apk) (also
+`SPECTRA-0.13.0-release.apk` in the workspace root): app `0.13.0`, versionCode 18;
+28,847,747 bytes; SHA-256 `C5E6FC3B694C293DEFEF504DB0E0252FDD2E9EF0C474197799C629ADB84B919B`.
 It is a non-debuggable release signed with the local SPECTRA release key (certificate details in
-[0.12.0 verification](docs/release-0.12.0-verification.md)); the key/`keystore.properties` are
+[0.13.0 verification](docs/release-0.13.0-verification.md)); the key/`keystore.properties` are
 intentionally not committed. Release build: `./gradlew :app:assembleRelease` with local signing
 properties present. The prior debug artifacts and
 0.10.x/0.9.x/0.8.x/0.7.x/0.6.x/0.5.x dashboard and Phase 5–7 APKs remain as historical artifacts in the workspace root.
@@ -370,6 +374,14 @@ output check). These hooks are guarded by `BuildConfig.DEBUG` and never bypass A
 
 ## Quality gates
 
+- **0.13.0 verification is targeted, not a full suite.** Focused debug tests on same sources:
+  studio navigation **OK (1 test), 23.972 s**, RTA **14.609 s**, SPL **34.602 s**, generator
+  **17.882 s**, Sessions regression **27.325 s**. Signed non-debuggable 0.13.0 release installed
+  and smoke-tested on device (all four complete descriptions + titles found; Play reaches real
+  Signal Generator). App-wide Reveal: automatic for every SpectraPage entry after the static
+  header; Home module area uses same Reveal; existing Settings/Devices/Overview reveal retained.
+  Evidence, symmetric-glow details and test-only scroll fix:
+  [0.13.0 verification](docs/release-0.13.0-verification.md).
 - **0.12.0 verification is targeted, not a full suite.** Debug instrumentation on same sources:
   studio navigation **OK (1 test), 28.932 s**, Play ripple transition **OK (1 test), 5.133 s**.
   Signed non-debuggable release assembled and verified by `apksigner` v2; installed on Xiaomi and

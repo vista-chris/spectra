@@ -312,9 +312,9 @@ void testEngineCoreLifecycleAndTelemetry() {
 }
 
 void testVersionIsExposed() {
-    CHECK(std::string(spectra::kVersionString) == "0.12.0");
+    CHECK(std::string(spectra::kVersionString) == "0.13.0");
     CHECK(spectra::kVersionMajor == 0);
-    CHECK(spectra::kVersionMinor == 12);
+    CHECK(spectra::kVersionMinor == 13);
     CHECK(spectra::kVersionPatch == 0);
 }
 

@@ -31,6 +31,7 @@ import com.spectra.designsystem.components.SectionLabel
 fun SpectraPage(
     modifier: Modifier = Modifier,
     contentMaxWidth: Dp = 1120.dp,
+    revealItems: Boolean = true,
     content: LazyListScope.() -> Unit,
 ) {
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
@@ -51,7 +52,11 @@ fun SpectraPage(
                     bottom = 30.dp,
                 ),
                 verticalArrangement = Arrangement.spacedBy(16.dp),
-                content = content,
+                content = {
+                    val scope: LazyListScope =
+                        if (revealItems) RevealingLazyListScope(this) else this
+                    scope.content()
+                },
             )
         }
     }

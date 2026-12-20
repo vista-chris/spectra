@@ -371,6 +371,7 @@ class Phase1SmokeTest {
         composeRule.onNodeWithText("Stop input").performClick()
         waitForText("SPL meter is off", timeoutMillis = 10_000)
         settle(500)
+        scrollToText("SPL Meter")
         composeRule.onNodeWithContentDescription("Back").performClick()
         composeRule.waitForIdle()
         waitForText("RESUME", timeoutMillis = 10_000)
