@@ -36,9 +36,10 @@ descriptions are historical at the UI level. See [0.6.0 verification](release-0.
   opened device, frames rendered, elapsed output time, measured stream RMS and peak, x-run count,
   clipped-sample count, and active/silence signal state.
 - **Safe lifecycle:** audio focus is requested with `AUDIOFOCUS_GAIN` before opening; focus denial
-  prevents start; any focus loss stops output and shows a notice. Leaving the workspace, pressing
-  Home, locking/backgrounding or configuration loss stops and fades output. No background audio
-  capture/playback service exists.
+  prevents start; any focus loss stops output and shows a notice. Output keeps playing across
+  workspace navigation and while the app is backgrounded until explicitly stopped. An active
+  generator is hosted by a `mediaPlayback` foreground service with an ongoing notification and a
+  Stop action, while microphone capture remains foreground-only.
 - **Persistence:** waveform, sweep curve/start/end/duration, frequency, level and output device ID
   are saved atomically in DataStore. Unsaved/invalid text never reaches the native engine.
 
@@ -185,9 +186,10 @@ Kotlin's `parseGeneratorTelemetry` maps the numeric state explicitly and exposes
   and abandons it on stop/failure. `AUDIOFOCUS_LOSS`, `LOSS_TRANSIENT` and
   `LOSS_TRANSIENT_CAN_DUCK` stop the output and set a visible `FOCUS_LOST` notice. Focus denial
   sets `FOCUS_DENIED`, leaves the engine idle and never starts the stream.
-- `MainViewModel.onAppBackgrounded()` stops the generator and input stream. `GeneratorRoute` also
-  has a `DisposableEffect` that calls `stopGenerator()` when leaving the workspace, so a back
-  navigation cannot leave a hidden test tone running while SPECTRA is still in the foreground.
+- `MainViewModel.onAppBackgrounded()` stops only the input stream. The generator keeps playing
+  across workspace navigation and while the app is backgrounded until the user stops it, focus is
+  lost, or the process ends. The bottom dock play control switches to a stop icon while active so
+  the generator can be stopped from any top-level page.
 - Device snapshot changes call `requestRestart()` (no-op when not running). Because route,
   waveform, sweep and level are locked while live, the UI cannot silently route a running signal
   elsewhere; only connecting/disconnecting hardware or focus/lifecycle events can interrupt it.
@@ -276,8 +278,8 @@ previous tone level to the noise ceiling; changes to waveform/route persist imme
   configured duration; sine phase begins at zero after reset. The sweep frequency is limited to
   0.45 × actual stream rate at run time.
 - **No user-adjustable digital gain beyond the level field, no EQ, no file playback, no WAV
-  recording, no background output service and no output-device hot-swap while live.** The route is
-  locked during output; hardware events are handled by disconnect/reopen behavior.
+  recording, no background microphone capture service and no output-device hot-swap while live.**
+  The route is locked during output; hardware events are handled by disconnect/reopen behavior.
 - **No MIDI/external automation, no sweep measurement/analysis, no generator history/report,
   no Room sessions.** These belong to later phases or are out of scope.
 - **No Oboe/Exclusive-mode guarantee.** The adapter tries Exclusive/LowLatency first but the

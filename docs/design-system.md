@@ -408,8 +408,8 @@ buttons and quiet accent colours. No graph, fake trace or new icon was added.
   locked and sine frequency is still editable. A missing saved endpoint shows an amber inline
   notice and Start stays disabled until another route is chosen. Each route's advertised
   capabilities are labelled as reported facts; the actual opened route appears in ACTUAL OUTPUT.
-- **Footer.** bodySmall: digital stream levels, foreground-only output, 20 ms fades and “leaving
-  SPECTRA stops it”. Meta: ceiling values (sine/sweep −4.0, noise −18.0 dBFS RMS, ±0.98 FS sample
+- **Footer.** bodySmall: digital stream levels, playback across screens and while backgrounded
+  until stopped, 20 ms fades. Meta: ceiling values (sine/sweep −4.0, noise −18.0 dBFS RMS, ±0.98 FS sample
   limit) and reminder that loudness depends on Android volume/route/hardware. `PhaseProgress`
   current 4 of 8. At expanded width the shared rail shows `PHASE 4 · SIGNAL GENERATOR` / `v0.4.0`.
 - **Copy and honesty rules.**

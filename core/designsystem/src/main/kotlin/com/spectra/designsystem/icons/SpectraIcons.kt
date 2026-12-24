@@ -14,6 +14,7 @@ object SpectraIcons {
     val Measurements: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ic_measurements)
     val Analyze: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ic_analyze)
     val Play: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ic_play)
+    val Stop: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ic_stop)
     val Tools: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ic_tools)
     val Sessions: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ic_sessions)
     val Settings: ImageVector @Composable get() = ImageVector.vectorResource(R.drawable.ic_settings)

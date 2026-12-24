@@ -185,23 +185,10 @@ private fun ImpulseDeck(
     val engine = uiState.engine
     val stereoReady = engine.isRunning && engine.channelCount >= 2
 
-    Column(modifier = Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Column {
-            SectionLabel(text = stringResource(R.string.impulse_overline))
-            Spacer(Modifier.height(3.dp))
-            Text(
-                text = stringResource(
-                    when {
-                        !stereoReady -> R.string.impulse_waiting_title
-                        result != null -> R.string.impulse_result_title
-                        else -> R.string.impulse_ready_title
-                    },
-                ),
-                color = scheme.onSurface,
-                style = MaterialTheme.typography.titleLarge,
-            )
-        }
-
+    Column(
+        modifier = Modifier.fillMaxWidth().testTag("impulse-deck"),
+        verticalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
         if (!stereoReady) {
             SpectraInlineNotice(
                 text = when {

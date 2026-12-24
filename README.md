@@ -84,7 +84,7 @@ Generator, Sessions, Transfer, Impulse; existing Settings/Devices/Overview anima
 | **Generator (Phase 4, redesigned 0.6.0)** | Real native sine, white noise, pink noise, and linear/logarithmic phase-continuous looping sweeps; 20–20000 Hz tone range; **sine frequency via horizontal log ruler, round Play/Stop button, horizontal Level dBFS RMS fader**; live sine-frequency edits without reopening; **no ACTUAL OUTPUT section, no generator cards/borders** |
 | **Generator output** | Dedicated Oboe output engine, System default or explicit Android output endpoint, exclusive/low-latency attempts with shared/mono fallbacks, actual stream format/rate/channels/burst/sharing telemetry |
 | **Generator safeguards** | 20 ms linear fade-in/out, 10 ms level smoothing, tone ceiling −4 dBFS RMS, noise ceiling −18 dBFS RMS, hard sample ceiling ±0.98 FS, clipped-sample counter, high-level confirmation, route/waveform/sweep/level locked while live |
-| **Audio focus** | `AUDIOFOCUS_GAIN` requested before opening; denial prevents start with a notice; any focus loss stops output and shows a notice; output also stops when leaving the Generator workspace or backgrounding |
+| **Audio focus** | `AUDIOFOCUS_GAIN` requested before opening; denial prevents start with a notice; any focus loss stops output and shows a notice; output keeps playing across pages and in the background until stopped; the dock Play button becomes Stop while active |
 | Audio engine | Independent C++17 `spectra_core`, lock-free telemetry and RTA/SPL frame buffers, Oboe input and output adapters built from source |
 | Device inventory | Android-reported inputs/outputs with channel counts and sample rates; Generator can explicitly target an output endpoint and reports the actual opened device |
 | Error handling | Oboe input/output configuration fallback, route/disconnect supervisor, bounded reconnect attempts, explicit error states and technical detail |
@@ -96,7 +96,7 @@ Generator, Sessions, Transfer, Impulse; existing Settings/Devices/Overview anima
 
 **Explicitly not in this build:** calibrated acoustic output or speaker measurement, acoustic
 calibrator validation, one-shot sweep trigger, arbitrary phase, EQ/correction, WAV playback or
-recording, generator history/reports, MIDI/external automation, background output service,
+recording, generator history/reports, MIDI/external automation, background microphone capture,
 independent external USB/loopback transfer/IR validation, channel swapping, generator-fed
 excitation, per-band RT60, SPL/RTA trace migration, cross-session compare, PDF/share export,
 Phase 8 desktop. These
@@ -126,10 +126,9 @@ instruments; using them on speaker output needs an external acoustic/loopback pa
   Play with an explicit warning instead of silently falling back. Built-in speaker was explicitly
   selected from that Settings selector during on-device verification.
 - **Fades and safe stop.** Every fresh stream fades in linearly over 20 ms. Stop output requests a
-  20 ms fade-out; the control thread waits for silence before closing the stream. Leaving the
-  workspace via back, pressing Home, backgrounding or locking the phone stops output. The
-  Generator screen has a disposable-stop hook so a hidden tone cannot keep running behind another
-  foreground screen. Audio focus loss also stops output and shows a notice.
+  20 ms fade-out; the control thread waits for silence before closing the stream. Output keeps
+  playing across workspace pages and while the app is backgrounded until stopped; the center dock
+  Play button switches to a Stop icon while active. Audio focus loss also stops output and shows a notice.
 - **Redesigned controls 0.6.0.** The sine frequency is a horizontal logarithmic **ruler selector**
   (20 Hz–20 kHz, major ticks 20/50/100/200/500/1k/2k/5k/10k/20k, drag or accessible SetProgress)
   with a large mono readout. The transport is a prominent circular **Play button** (gold triangle;
@@ -330,10 +329,10 @@ properties present. The prior debug artifacts and
    button. The button changes to a stop square while playing. While playing only sine frequency
    (the ruler) stays editable; Stop to alter level, waveform or sweep. The generator page shows
    no ACTUAL OUTPUT facts and no routing list.
-4. **Stop** with the same round button; it fades and closes the stream. 
-   Pressing Home/locking/backgrounding or leaving the workspace also stops it. Android media
-   volume is still under user/system control — lowering SPECTRA's digital level does not change
-   Android volume. The Generator is not a calibrated acoustic source.
+4. **Stop** with the same round button or the center dock Stop button from any top-level page; it
+   fades and closes the stream. Navigation and backgrounding leave the generator running until
+   stopped. Android media volume is still under user/system control — lowering SPECTRA's digital
+   level does not change Android volume. The Generator is not a calibrated acoustic source.
 5. Use **Settings → Audio → Audio I/O** to inspect Android-reported endpoints and the active
    input stream. Audio I/O was removed from Tools because it was a duplicate entry point.
 

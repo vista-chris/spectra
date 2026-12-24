@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
@@ -25,9 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -48,13 +44,16 @@ import com.spectra.designsystem.theme.SpectraTheme
  * Reference-driven dark studio dock: a black rounded bar, four quiet tabs (Home, Analyze,
  * Sessions, Settings) and a centered play action at the SAME height as the other icons. The play
  * circle uses the active app accent colour (not a bespoke palette) and opens the real Signal
- * Generator. There is no Tools destination.
+ * Generator. While the generator is active the same button becomes a stop control. There is no
+ * Tools destination.
  */
 @Composable
 fun SpectraStudioBottomBar(
     current: TopLevelDestination?,
     onSelect: (TopLevelDestination) -> Unit,
+    generatorActive: Boolean,
     onPlay: () -> Unit,
+    onStop: () -> Unit,
     onHaptic: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -87,45 +86,34 @@ fun SpectraStudioBottomBar(
                     contentAlignment = Alignment.Center,
                 ) {
                     Box(
-                        modifier = Modifier.requiredSize(90.dp).drawBehind {
-                            val center = Offset(size.width / 2f, size.height / 2f)
-                            val glowRadius = size.minDimension / 2f
-                            drawCircle(
-                                brush = Brush.radialGradient(
-                                    colorStops = arrayOf(
-                                        0.70f to accent.copy(alpha = 0.24f),
-                                        0.86f to accent.copy(alpha = 0.11f),
-                                        1f to Color.Transparent,
-                                    ),
-                                    center = center,
-                                    radius = glowRadius,
-                                ),
-                                radius = glowRadius,
-                                center = center,
-                            )
-                        },
+                        modifier = Modifier
+                            .size(66.dp)
+                            .clip(CircleShape)
+                            .background(accent)
+                            .clickable(role = Role.Button) {
+                                onHaptic()
+                                if (generatorActive) onStop() else onPlay()
+                            }
+                            .semantics {
+                                contentDescription = if (generatorActive) {
+                                    "Stop signal generator"
+                                } else {
+                                    "Open signal generator"
+                                }
+                            }
+                            .testTag("nav-generator-play"),
                         contentAlignment = Alignment.Center,
                     ) {
-                        Box(
-                            modifier = Modifier
-                                .size(66.dp)
-                                .clip(CircleShape)
-                                .background(accent)
-                                .clickable(role = Role.Button) {
-                                    onHaptic()
-                                    onPlay()
-                                }
-                                .semantics { contentDescription = "Open signal generator" }
-                                .testTag("nav-generator-play"),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                imageVector = SpectraIcons.Play,
-                                contentDescription = null,
-                                tint = onAccent,
-                                modifier = Modifier.size(27.dp),
-                            )
-                        }
+                        Icon(
+                            imageVector = if (generatorActive) {
+                                SpectraIcons.Stop
+                            } else {
+                                SpectraIcons.Play
+                            },
+                            contentDescription = null,
+                            tint = onAccent,
+                            modifier = Modifier.size(27.dp),
+                        )
                     }
                 }
             } else {

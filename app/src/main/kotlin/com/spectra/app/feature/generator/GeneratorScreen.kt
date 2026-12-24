@@ -29,11 +29,11 @@ import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -95,6 +95,7 @@ fun GeneratorRoute(
     viewModel: MainViewModel,
     onBack: () -> Unit,
     backContentDescription: String,
+    onRulerTick: () -> Unit,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
@@ -121,12 +122,6 @@ fun GeneratorRoute(
         viewModel.updateGeneratorSettings(transform)
     }
 
-    // Leaving the workspace must never leave a hidden test tone running in the foreground app.
-    // ViewModel is activity-scoped, so the stop coroutine survives normal back navigation.
-    DisposableEffect(viewModel) {
-        onDispose { viewModel.stopGenerator() }
-    }
-
     SpectraPage(contentMaxWidth = 1000.dp) {
         item(key = "generator-top-bar") {
             SpectraTopAppBar(
@@ -146,6 +141,7 @@ fun GeneratorRoute(
                 onHighLevelConfirmedChange = { highLevelConfirmed = it },
                 onPrimaryAction = primaryAction,
                 onUpdate = onUpdate,
+                onRulerTick = onRulerTick,
             )
         }
         item(key = "generator-footer") {
@@ -165,6 +161,7 @@ private fun GeneratorDeck(
     onHighLevelConfirmedChange: (Boolean) -> Unit,
     onPrimaryAction: () -> Unit,
     onUpdate: (((GeneratorSettings) -> GeneratorSettings) -> Unit),
+    onRulerTick: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
     val editable = !status.isActive
@@ -264,6 +261,7 @@ private fun GeneratorDeck(
         when (settings.waveform) {
             GeneratorWaveform.SINE -> GeneratorSineFrequency(
                 settings = settings,
+                onRulerTick = onRulerTick,
                 onFrequencyChange = { frequency ->
                     onUpdate { current ->
                         if (current.waveform == GeneratorWaveform.SINE) {
@@ -409,15 +407,21 @@ private val RULER_MINOR_HZ = floatArrayOf(
 private fun rulerLabel(frequencyHz: Float): String =
     if (frequencyHz >= 1_000f) "${(frequencyHz / 1_000f).toInt()}k" else frequencyHz.toInt().toString()
 
+private fun rulerMajorTickIndex(frequencyHz: Float): Int =
+    RULER_MAJOR_HZ.indexOfLast { frequencyHz >= it }.coerceAtLeast(0)
+
 @Composable
 private fun GeneratorSineFrequency(
     settings: GeneratorSettings,
+    onRulerTick: () -> Unit,
     onFrequencyChange: (Float) -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val currentOnRulerTick by rememberUpdatedState(onRulerTick)
     var scrubbing by remember { mutableStateOf(false) }
     var shownHz by remember { mutableStateOf(settings.frequencyHz) }
     var lastCommittedAt by remember { mutableStateOf(0L) }
+    var lastTickIndex by remember { mutableStateOf<Int?>(null) }
 
     // Only adopt external changes while no finger is riding the ruler. During a drag the local
     // display updates immediately and writes are throttled; the final position commits on release.
@@ -427,6 +431,11 @@ private fun GeneratorSineFrequency(
 
     fun scrub(frequencyHz: Float) {
         shownHz = frequencyHz
+        val tickIndex = rulerMajorTickIndex(frequencyHz)
+        if (tickIndex != lastTickIndex) {
+            lastTickIndex = tickIndex
+            currentOnRulerTick()
+        }
         val now = SystemClock.uptimeMillis()
         if (now - lastCommittedAt >= 70L) {
             lastCommittedAt = now
@@ -452,7 +461,10 @@ private fun GeneratorSineFrequency(
         Spacer(Modifier.height(4.dp))
         FrequencyRuler(
             frequencyHz = shownHz,
-            onScrubStart = { scrubbing = true },
+            onScrubStart = {
+                scrubbing = true
+                lastTickIndex = null
+            },
             onScrub = ::scrub,
             onScrubEnd = ::commit,
         )

@@ -35,8 +35,8 @@ import kotlinx.coroutines.withContext
  *
  * Starting requests AUDIOFOCUS_GAIN for USAGE_MEDIA; any focus loss stops and abandons output.
  * Focus denial is surfaced through [notice]. Device snapshot changes ask the native supervisor to
- * fade/reopen (a no-op when not running). The generator output is foreground-only; the Activity
- * lifecycle stops it alongside input capture.
+ * fade/reopen (a no-op when not running). The generator output is kept alive independently of the
+ * Activity lifecycle across workspace navigation and while the app is backgrounded.
  */
 class SignalOutputManager(
     private val scope: CoroutineScope,

@@ -259,11 +259,11 @@ stop on any focus loss.
 
 The app exposes `MainViewModel.generatorStatus` / `generatorNotice`; these are separate from the
 input `EngineStatus`. The Generator screen locks waveform, sweep, level and route while live but
-allows live sine frequency changes. `DisposableEffect` on leaving the route calls
-`stopGenerator()`, so a foreground back navigation cannot leave a hidden tone playing. The
-Activity's `onAppBackgrounded()` stops both generator and input. The nine Generator DataStore keys
-are listed in [generator.md](generator.md) and are updated atomically by the repository; invalid
-text is never pushed to the native engine.
+allows live sine frequency changes. Output continues across workspace navigation and while the
+Activity is backgrounded; the bottom dock play button changes to a stop control while active and
+stops the generator from any top-level page. `MainActivity.onStop()` only releases microphone
+input. The nine Generator DataStore keys are listed in [generator.md](generator.md) and are
+updated atomically by the repository; invalid text is never pushed to the native engine.
 
 ### 3.8 Live dashboard, auto-start and Spectrogram (release 0.5.2)
 
@@ -422,22 +422,25 @@ snapshot with the calibration record values copied inside it.
 Phase 4 adds `MainViewModel.generatorStatus` and `generatorNotice` (from `SignalOutputManager`)
 plus `GeneratorRoute`. The route collects the persisted `UserPreferences.generator`, renders the
 real output status, and calls ViewModel methods to update atomic settings (then configure the live
-mailbox), start or stop. It has a `DisposableEffect` that stops output on leaving the workspace.
-`MainViewModel.onAppBackgrounded()` stops generator output first and then input.
+mailbox), start or stop. Output survives leaving the route and backgrounding; only an explicit
+stop, audio-focus loss or process end stops it. `MainViewModel.onAppBackgrounded()` stops only the
+input stream.
 
 Release 0.5.0 replaced the old Home route with `LiveDashboardRoute` and added the
 `LifecycleEventEffect(ON_START)` auto-start plus the one-shot first-run permission request
 described in §3.8. 0.5.1 refines that route in place (cardless graphs, four equal top actions,
 banding/averaging controls above SPL, touch-only shared cursor, direct flow collection and
-coalesced SPL UI). `MainActivity.onStop` continues to stop input/output; returning to the
+coalesced SPL UI). `MainActivity.onStop` continues to stop microphone input; returning to the
 foreground triggers ON_START again. The dashboard does not own a separate engine or service.
 
-**Foreground-only capture/output:** `MainActivity.onStop()` (unless changing configuration) calls
-`MainViewModel.onAppBackgrounded()`, which stops the native generator and then input stream. None
-of Phases 1–4 uses a foreground service. Leaving the app, locking the screen or receiving a call
-therefore stops capture/output and releases microphone or speakers. A future foreground
-measurement service (for long-running RTA/SPL capture or output) remains future work and would
-need an ongoing notification.
+**Foreground-only capture; persistent generator output:** `MainActivity.onStop()` (unless changing
+configuration) calls `MainViewModel.onAppBackgrounded()`, which stops the native input stream while
+leaving the independent generator output running. While active, the generator is promoted by
+`GeneratorPlaybackService` to a `mediaPlayback` foreground service with an ongoing notification and
+a Stop action; the service stops itself as soon as output becomes idle (including audio-focus loss
+or a Stop action) and is started only while the app is foregrounded. Leaving the app, locking the
+screen or receiving a call still stops microphone capture; a future foreground measurement service
+for long-running capture remains future work.
 
 Deep links are registered directly on the Navigation Compose destinations. When an existing
 Activity receives a new `spectra://` intent, `MainActivity.onNewIntent → SpectraApp` forwards it to
@@ -558,7 +561,7 @@ connected-test flow for future CI/emulators.
 | ADR-023 | 20 ms linear fade envelope + 10 ms level smoothing; control waits for silence before close | Soft boundaries avoid startup/stop clicks; deterministic wait confirmation prevents closing on a still-live envelope; smoothing limited to engine-applied level changes |
 | ADR-024 | Settings mailbox + 18-double telemetry triple buffer; no callback mutex | Keeps control-to-audio configuration non-blocking and reports actual opened stream facts after fallbacks; measured stream RMS/peak requires cumulative audio-thread accumulators |
 | ADR-025 | Lock level/waveform/sweep/route while live; only sine frequency is hot-editable | Avoids transitions that cannot be guaranteed click-free and prevents rerouting a live signal; frequency change preserves phase and is a safe useful live control |
-| ADR-026 | Stop on any audio-focus loss; stop generator before input on background and on Generator route disposal | A test generator is an explicit foreground output instrument; once focus/visibility is lost it must not keep playing hidden or fight another app |
+| ADR-026 | Stop on any audio-focus loss; generator output persists across routes and backgrounding | A test generator is an explicit output instrument; once started it keeps playing until the user stops it or focus is lost, with a dock stop control available from any top-level page |
 | ADR-027 | Generator has no debug-start or debug-level extra; verification uses real UI/ADB tap | Avoids bypassing the high-level safety confirmation and ensures final evidence exercises the actual control path |
 
 ## 11. Release 0.5 / Phase 4 → Phase 5 extension points

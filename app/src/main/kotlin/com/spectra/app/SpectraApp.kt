@@ -101,6 +101,8 @@ fun SpectraApp(viewModel: MainViewModel) {
     val context = LocalContext.current
     val view = LocalView.current
     val preferences by viewModel.preferences.collectAsStateWithLifecycle()
+    val generatorStatus by viewModel.generatorStatus.collectAsStateWithLifecycle()
+    val generatorActive = generatorStatus.isActive
     // Signal Generator Play: a transient wave veil bridges the dashboard -> generator page.
     // Incrementing the token (re)starts the animation and interrupts any earlier run cleanly.
     var waveToken by remember { mutableIntStateOf(0) }
@@ -183,6 +185,13 @@ fun SpectraApp(viewModel: MainViewModel) {
             }
         }
     }
+    val onRulerTick: () -> Unit = remember(view, preferences.hapticsEnabled) {
+        {
+            if (preferences.hapticsEnabled) {
+                view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+            }
+        }
+    }
 
     val navigateToTop: (TopLevelDestination) -> Unit = remember(navController) {
         { destination ->
@@ -222,6 +231,7 @@ fun SpectraApp(viewModel: MainViewModel) {
                     openAppSettings = openAppSettings,
                     viewModel = viewModel,
                     onHaptic = onHaptic,
+                    onRulerTick = onRulerTick,
                     modifier = modifier,
                 )
             }
@@ -245,10 +255,12 @@ fun SpectraApp(viewModel: MainViewModel) {
                         SpectraStudioBottomBar(
                             current = topLevel,
                             onSelect = navigateToTop,
+                            generatorActive = generatorActive,
                             onPlay = {
                                 if (!motion.reduceMotion) waveToken += 1
                                 openInstrument(Instrument.GENERATOR)
                             },
+                            onStop = { viewModel.stopGenerator() },
                             onHaptic = onHaptic,
                         )
                     }
@@ -285,6 +297,7 @@ private fun SpectraNavGraph(
     openAppSettings: () -> Unit,
     viewModel: MainViewModel,
     onHaptic: () -> Unit,
+    onRulerTick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val motion = SpectraTheme.motion
@@ -430,6 +443,7 @@ private fun SpectraNavGraph(
                     viewModel = viewModel,
                     onBack = { navController.popBackStack() },
                     backContentDescription = backLabel,
+                    onRulerTick = onRulerTick,
                 )
             } else if (instrument == Instrument.TRANSFER) {
                 TransferRoute(

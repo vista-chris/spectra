@@ -479,8 +479,15 @@
     <string name="generator_high_level_confirm">I understand this may produce a loud test signal.</string>
     <string name="generator_focus_denied">Audio focus was denied. Another app may be controlling media playback; output was not started.</string>
     <string name="generator_focus_lost">Output stopped because audio focus was lost or another app took over playback.</string>
-    <string name="generator_footer_note">Digital stream levels (dBFS RMS), not calibrated acoustic output. Output is foreground-only and fades over 20 ms. Leaving SPECTRA stops it. Output route is chosen in Settings.</string>
+    <string name="generator_footer_note">Digital stream levels (dBFS RMS), not calibrated acoustic output. Output keeps playing across screens and in the background until you stop it, and fades over 20 ms. Output route is chosen in Settings.</string>
     <string name="generator_safety_note">Ceiling: sine/sweep ≤ −4.0 dBFS RMS, noise ≤ −18.0 dBFS RMS, hard sample limit ±0.98 FS. Loudness still depends on Android volume, route and hardware.</string>
+
+    <!-- Signal Generator background playback -->
+    <string name="generator_service_channel_name">Signal Generator playback</string>
+    <string name="generator_service_channel_description">Keeps an active signal generator playing while SPECTRA is in the background.</string>
+    <string name="generator_service_notification_title">Signal generator active</string>
+    <string name="generator_service_notification_text">Test signal is playing in the background. Tap to open SPECTRA.</string>
+    <string name="generator_service_notification_stop">Stop</string>
     <string name="dashboard_overline">REALTIME ANALYSIS</string>
     <string name="dashboard_pause">Pause</string>
     <string name="dashboard_resume">Resume</string>
@@ -579,10 +586,6 @@
     <string name="transfer_footer">Dual-channel H1 estimate from real stereo input: |Sxy/Sxx| magnitude, wrapped phase and ordinary coherence |Sxy|²/(Sxx·Syy). Not a calibrated acoustic response.</string>
     <string name="transfer_graph_description">H1 magnitude, phase and coherence from 20 Hz to 20 kHz. Tap to choose a frequency.</string>
     <!-- Phase 6: Impulse Response -->
-    <string name="impulse_overline">PHASE 6 · TIME DOMAIN</string>
-    <string name="impulse_waiting_title">Waiting for dual-channel input</string>
-    <string name="impulse_ready_title">Capture an impulse response</string>
-    <string name="impulse_result_title">Captured IR</string>
     <string name="impulse_waiting_h1">Waiting for averaged dual-channel H1 frames…</string>
     <string name="impulse_intro">Reconstruct the time-domain impulse response from the live dual-channel H1. Bins below coherence 0.50 are excluded, then magnitude and phase are inverse transformed. Capture freezes this estimate; no test stimulus is generated here.</string>
     <string name="impulse_source_summary">%1$s FFT · %2$.1f ms IR window · %3$.1f kHz · coherence ≥ %4$.2f accepted on %5$d%% of bins</string>

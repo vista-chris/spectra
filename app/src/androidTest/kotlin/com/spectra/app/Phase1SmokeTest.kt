@@ -556,7 +556,7 @@ class Phase1SmokeTest {
         scrollToText("Impulse Response")
         composeRule.onNodeWithText("Impulse Response").performClick()
         composeRule.waitForIdle()
-        waitForText("PHASE 6 · TIME DOMAIN", timeoutMillis = 10_000)
+        waitForTag("impulse-deck", timeoutMillis = 10_000)
         waitForCondition(25_000, "averaged dual-channel H1 for IR") {
             val frame = app.container.audioEngine.transferSpectrum.value
             val status = app.container.audioEngine.status.value
@@ -575,7 +575,7 @@ class Phase1SmokeTest {
         composeRule.onNodeWithText("Recapture IR").performClick()
         waitForText("Compare · previous capture (thin grey)", timeoutMillis = 8_000)
         settle(500)
-        scrollToText("PHASE 6 · TIME DOMAIN")
+        scrollToTag("impulse-deck")
         settle(300)
         capture("50-impulse-compare")
 

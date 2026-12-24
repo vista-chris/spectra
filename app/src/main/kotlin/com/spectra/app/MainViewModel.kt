@@ -202,10 +202,9 @@ class MainViewModel(
     }
 
     fun onAppBackgrounded() {
-        // Phase 1 does not keep an open microphone in the background. Stopping is idempotent.
-        // Phase 4 also fades/stops the generator before releasing the input stream.
+        // Input monitoring is foreground-only. The signal generator owns an independent output
+        // stream and keeps playing across screens and in the background until explicitly stopped.
         viewModelScope.launch {
-            container.generator.stop()
             container.audioEngine.stop()
         }
     }
@@ -489,11 +488,19 @@ class MainViewModel(
 
     fun startGenerator() {
         val settings = preferences.value.generator
-        viewModelScope.launch { container.generator.start(settings) }
+        viewModelScope.launch {
+            val started = container.generator.start(settings)
+            if (started) {
+                GeneratorPlaybackService.start(getApplication())
+            }
+        }
     }
 
     fun stopGenerator() {
-        viewModelScope.launch { container.generator.stop() }
+        viewModelScope.launch {
+            container.generator.stop()
+            GeneratorPlaybackService.stop(getApplication())
+        }
     }
 
     private fun hasMicrophonePermission(): Boolean =
